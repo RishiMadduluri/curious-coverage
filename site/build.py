@@ -3,13 +3,13 @@ Every number is read from the files; each finding's wording follows the sign and
 import sys, json; sys.path[:0] = [".", "film"]
 import numpy as np
 from cc import space as sp
-from textures import field, history, lattice
+from textures import field, history, lattice, per_round
 S1, S, Q = (json.load(open(f"results/{f}.json")) for f in ("first", "second", "followups")); run = json.load(open(sys.argv[1])); out = sys.argv[2]; video = sys.argv[3] if len(sys.argv) > 3 else ""; ref = json.load(open("runs/hpc/reference.json"))
 ok = next(v for v in ref.values() if isinstance(v, list) and len(v) == len(run["grid"]) and not isinstance(v[0], list)); demo = float(np.mean(ok))
-H = history(run); n = 26; Lt = lattice(n); E = run["args"]["episodes"]; frames = []
+H = history(run); n = 26; Lt = lattice(n); E = run["args"]["episodes"]; M = per_round(run); frames = []
 for r in range(len(run["maps"])):
-    for j in range(4): k = int(E * (r + j / 4)); p, u, _ = field(run, H, k, r, Lt); frames.append(dict(n=k, p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
-p, u, _ = field(run, H, len(run["log"]), len(run["maps"]) - 1, Lt); frames.append(dict(n=len(run["log"]), p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
+    for j in range(4): k = int(M * (r + j / 4)); p, u, _ = field(run, H, k, r, Lt); frames.append(dict(n=k * E // M, k=k, p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
+p, u, _ = field(run, H, len(run["log"]), len(run["maps"]) - 1, Lt); frames.append(dict(n=E * len(run["maps"]), k=len(run["log"]), p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
 A = S["arms"]; c = A["curious"]; d = S["paired"]["curious - uniform"]["auc"]; pct = lambda v: f"{100 * v:.0f}%"; iv = lambda d, k=1: f"95% interval {100 * d['lo']:+.{k}f} to {100 * d['hi']:+.{k}f}"          # noqa: E731
 line = lambda a, name, col: dict(name=name, c=col, x=a["episodes"], m=[v["mean"] for v in a["curve"]], lo=[v["lo"] for v in a["curve"]], hi=[v["hi"] for v in a["curve"]])                             # noqa: E731
 if d["lo"] > 0: ct, vd = "Curiosity helped", f"Choosing where to practice beat an even sweep by {100 * d['mean']:.1f} points on average over the budget ({iv(d)})."

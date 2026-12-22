@@ -9,7 +9,8 @@
 #SBATCH --requeue
 # sbatch -J cc_shots film.sh shots <run>    then    sbatch -J cc_render --array=0-11 film.sh render [stills]    then    sbatch -J cc_clips film.sh clips
 . /pub/$USER/curious-coverage/code/cluster/env.sh; cd $P/code_film; set -e; F=$P/film/v1; mkdir -p $F/f
-if [ $1 = shots ]; then python film/shots.py $P/runs/$2 $F 2>&1 | grep -v "^WARNING\|^INFO"; python film/textures.py $P/runs/$2/run.json $F/ink 50
+if [ $1 = shots ]; then python film/shots.py $P/runs/$2 $F 2>&1 | grep -v "^WARNING\|^INFO"
+elif [ $1 = ink ]; then rm -f $F/ink/ink_*.png; python film/textures.py $P/runs/$2/run.json $F/ink 50
 elif [ $1 = render ]; then
   export PART=$SLURM_ARRAY_TASK_ID PARTS=$SLURM_ARRAY_TASK_COUNT; mkdir -p $F/first $F/last; cp -u $F/ink/ink_0000.png $F/first/; cp -u $(ls $F/ink/ink_*.png | tail -1) $F/last/
   B="$P/bpy_env/bin/python film/studio.py --"; O=$F/f; ST=1; [ "$2" = stills ] && { O=$F/s; mkdir -p $O; ST=60; }
