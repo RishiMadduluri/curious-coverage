@@ -24,6 +24,7 @@ for a in P:
         for k in range(1, len(r["exam"]) - 1): y = np.array(r["exam"][k], float); B["ours"].append(((np.array(r["maps"][k]["exam_p"]) - y) ** 2).mean()); B["latest tests' average"].append(((np.mean([h["ok"] for h in r["log"] if h["round"] == k - 1 and h["k"] == 0]) - y) ** 2).mean())
 out["brier"] = {k: float(np.mean(v)) for k, v in B.items()}; print(out["brier"])
 L = [h for a in P for r in P[a].values() for h in r["log"] if h["k"]]; out["lessons"] = dict(tried=len(L), placed=sum(h["placed"] for h in L), worked=sum(h["ok"] for h in L))
+V = [h["ok"] for a in P for f in glob.glob(f"{d}/{a}_s[0-9]/run.json") for h in json.load(open(f))["log"] if h["k"]]; out["blind_tries"] = dict(n=len(V), worked=float(np.mean(V)))      # varied attempts in the first comparison
 json.dump(out, open("results/followups.json", "w"), indent=1)
 for k in ("control", "long", "ask"): print(k, {n: (f"{v['final']['mean']:.3f} [{v['final']['lo']:.3f},{v['final']['hi']:.3f}] n={v['final']['n']}" if v and "final" in v else v if n != "requests" else len(v)) for n, v in out[k].items()})
-print({k: round(v["mean"], 3) for k, v in out["trust"].items()}, out["lessons"])
+print({k: round(v["mean"], 3) for k, v in out["trust"].items()}, out["lessons"], out["blind_tries"])

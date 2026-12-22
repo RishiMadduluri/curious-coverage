@@ -1,19 +1,35 @@
-"""Project page from real result files.  build.py <results/summary.json> <run.json of the showcase curious run> <out.html> [video]
-Every number on the page is read from the files; the wording of the headline finding follows the sign and interval of the result."""
-import sys, json, os; sys.path[:0] = [".", "film"]
+"""Project page from real result files.  build.py <showcase run.json> <out.html> [video]     (reads results/first.json, second.json, followups.json, runs/hpc/reference.json)
+Every number is read from the files; each finding's wording follows the sign and interval of its result."""
+import sys, json; sys.path[:0] = [".", "film"]
 import numpy as np
 from cc import space as sp
 from textures import field, history, lattice
-S = json.load(open(sys.argv[1])); run = json.load(open(sys.argv[2])); out = sys.argv[3]; video = sys.argv[4] if len(sys.argv) > 4 else ""; H = history(run); n = 26; L = lattice(n); E = run["args"]["episodes"]; frames = []
+S1, S, Q = (json.load(open(f"results/{f}.json")) for f in ("first", "second", "followups")); run = json.load(open(sys.argv[1])); out = sys.argv[2]; video = sys.argv[3] if len(sys.argv) > 3 else ""; ref = json.load(open("runs/hpc/reference.json"))
+ok = next(v for v in ref.values() if isinstance(v, list) and len(v) == len(run["grid"]) and not isinstance(v[0], list)); demo = float(np.mean(ok))
+H = history(run); n = 26; Lt = lattice(n); E = run["args"]["episodes"]; frames = []
 for r in range(len(run["maps"])):
-    for j in range(4): k = int(E * (r + j / 4)); p, u, ok = field(run, H, k, r, L); frames.append(dict(n=k, p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
-A = S["arms"]; c, un, ra = (A.get(k) for k in ("curious", "uniform", "random")); P = S["paired"]; pct = lambda v: f"{100 * v:.0f}%"                       # noqa: E731
-d = P.get("curious - uniform", {}).get("auc"); base = c["curve"][0]["mean"]; end = c["final"]["mean"]
-if d and d["lo"] > 0: title = "A robot that maps its own ignorance, then practices there"; verdict = f"Choosing where to practice beat an even sweep by {100 * d['mean']:.1f} points on average over the practice budget (95% interval {100 * d['lo']:.1f} to {100 * d['hi']:.1f})."
-elif d and d["hi"] < 0: title = "A robot that maps its own ignorance. An even sweep still taught it more"; verdict = f"Choosing where to practice was {-100 * d['mean']:.1f} points worse on average than an even sweep (95% interval {-100 * d['hi']:.1f} to {-100 * d['lo']:.1f} worse)."
-else: title = "A robot that maps its own ignorance, then practices there"; verdict = "Choosing where to practice was not clearly better or worse than an even sweep." + (f" The difference was {100 * d['mean']:+.1f} points (95% interval {100 * d['lo']:+.1f} to {100 * d['hi']:+.1f})." if d else "")
-data = dict(nx=n, ny=len(L[1]), frames=frames, ok=sp.valid(L[2][0]).astype(int).tolist(), tries=[[round(h["x"][0], 3), round(h["x"][1], 3), h["ok"], i] for i, h in enumerate(run["log"])], lo=sp.LO.tolist(), hi=sp.HI.tolist(), bowl=[sp.BOWL["x"], sp.BOWL["y"], sp.BOWL["rim_radius"]], demos=sp.DEMO[:, 1:3].round(3).tolist(), asks=[q for q in S.get("requests", []) if q.get("given") and "tried" in q][:6],
-    arms=[dict(name=nm, x=A[k]["episodes"], m=[v["mean"] for v in A[k]["curve"]], lo=[v["lo"] for v in A[k]["curve"]], hi=[v["hi"] for v in A[k]["curve"]]) for k, nm in (("curious", "Curious"), ("uniform", "Uniform sweep"), ("random", "Random")) if k in A], rel=S.get("reliability", []), cal=S.get("calibration", {}))
+    for j in range(4): k = int(E * (r + j / 4)); p, u, _ = field(run, H, k, r, Lt); frames.append(dict(n=k, p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
+p, u, _ = field(run, H, len(run["log"]), len(run["maps"]) - 1, Lt); frames.append(dict(n=len(run["log"]), p=(p * 99).round().astype(int).ravel().tolist(), u=(np.clip(u, 0, .5) * 198).round().astype(int).ravel().tolist()))
+A = S["arms"]; c = A["curious"]; d = S["paired"]["curious - uniform"]["auc"]; pct = lambda v: f"{100 * v:.0f}%"; iv = lambda d, k=1: f"95% interval {100 * d['lo']:+.{k}f} to {100 * d['hi']:+.{k}f}"          # noqa: E731
+line = lambda a, name, col: dict(name=name, c=col, x=a["episodes"], m=[v["mean"] for v in a["curve"]], lo=[v["lo"] for v in a["curve"]], hi=[v["hi"] for v in a["curve"]])                             # noqa: E731
+if d["lo"] > 0: ct, vd = "Curiosity helped", f"Choosing where to practice beat an even sweep by {100 * d['mean']:.1f} points on average over the budget ({iv(d)})."
+elif d["hi"] < 0: ct, vd = "An even sweep taught it more than curiosity", f"Choosing where to practice was {-100 * d['mean']:.1f} points worse on average than an even sweep ({iv(d)})."
+else: ct, vd = "Curiosity did not beat an even sweep", f"I let the map pick the places where a lesson should open the most new ground. Over the whole budget it scored {100 * d['mean']:+.1f} points against an even sweep ({iv(d)}), and it finished level with random places too."
+r2 = S["paired"]["curious - random"]["auc"]; assert r2["lo"] < 0 < r2["hi"], "the sentence about random places needs rewriting"
+ctl = Q["control"]; blind = ctl["blind"] if ctl["diff"] else None; b = blind or S1["arms"]["uniform"]; df = ctl["diff"] and ctl["diff"]["final"]
+if df: control = f"With the same number of training steps and the same seeds, it ended {100 * df['mean']:.0f} points ahead of blind practice ({iv(df, 0)})."; note = f"Both lines practice on an even sweep of the table. Self-placed: {A['uniform']['final']['n']} seeds. Blind: {b['final']['n']} seeds, same training steps."
+else: control = ""; note = f"Both lines practice on an even sweep of the table. The blind runs ({b['final']['n']} seeds) used 400 training steps a round and the self-placed runs 1,200, so part of the gap could come from training longer."
+lg = Q["long"]; long = ""
+if lg["diff"]:
+    u, v, x = lg["uniform"]["final"], lg["curious"]["final"], lg["diff"]["final"]; ep = lg["uniform"]["episodes"][-1]; say = "Curiosity did pull ahead there" if x["lo"] > 0 else "The even sweep stayed ahead there" if x["hi"] < 0 else "That did not separate them either"
+    long = f"With three times the budget ({ep:,} episodes, {x['n']} seeds) the arm reached {pct(v['mean'])} curious and {pct(u['mean'])} uniform. {say} ({100 * x['mean']:+.1f} points, {iv(x)})."
+ak = Q["ask"]; given = [q for q in ak["requests"] if q.get("given")]; asks = []; asktxt = ""
+if ak["diff"] and given:
+    x = ak["diff"]["final"]; asktxt = f"Where its own lessons keep failing, the arm asks for one demo and says why. It asked {len(ak['requests'])} times over {ak['ask']['final']['n']} runs. " + ("Asking beat getting the same number of demos at random places" if x["lo"] > 0 else "Demos at random places helped more" if x["hi"] < 0 else "A demo per round did not clearly help more there than at a random place") + f" ({100 * x['mean']:+.1f} points, {iv(x)}). In simulation, a demo is one of my real ones bent to the new spot by a program that can see the brick."
+    asks = [f"I tried {q['tried']} lessons around here and none worked. I give the next one a {100 * q['crack_chance']:.0f}% chance. Please show me once." for q in sorted(given, key=lambda q: -q["tried"])[:3]]
+L = Q["lessons"]; B0 = "latest tests' average"
+data = dict(nx=n, ny=len(Lt[1]), frames=frames, ok=sp.valid(Lt[2][0]).astype(int).tolist(), tries=[[round(h["x"][0], 3), round(h["x"][1], 3), h["ok"], i] for i, h in enumerate(run["log"])], lo=sp.LO.tolist(), hi=sp.HI.tolist(), bowl=[sp.BOWL["x"], sp.BOWL["y"], sp.BOWL["rim_radius"]], demos=sp.DEMO[:, 1:3].round(3).tolist(), asks=asks, ref=demo, trust=Q["trust"], rel=S["reliability"],
+    main=[line(A["uniform"], "Self-placed", "--c1"), line(b, "Blind", "--c2")], arms=[line(A["curious"], "Curious", "--c1"), line(A["uniform"], "Uniform", "--c2"), line(A["random"], "Random", "--c3")])
 T = open("site/template.html").read(); vid = f'<video controls playsinline preload="metadata" poster="poster.jpg" src="{video}"></video>' if video else ""
-for k, v in dict(TITLE=title, VERDICT=verdict, BASE=pct(base), END=pct(end), SEEDS=str(c["final"]["n"]), BUDGET=f"{c['episodes'][-1]:,}", CELLS=str(len(run["grid"])), VIDEO=vid, DATA=json.dumps(data, separators=(",", ":")).replace("</", "<\\/")).items(): T = T.replace("{{" + k + "}}", v)
-open(out, "w").write(T); print(out, len(T) // 1024, "KB |", title, "|", verdict)
+for k, v in dict(CURTITLE=ct, VERDICT=vd, BASE=pct(c["curve"][0]["mean"]), END=pct(np.mean([A[a]["final"]["mean"] for a in A])), BUDGET=f"{c['episodes'][-1]:,}", BLINDHIT=pct(Q["blind_tries"]["worked"]), PLACED=pct(L["placed"] / L["tried"]), AIMED=pct(L["worked"] / L["placed"]), CONTROL=control, CONTROLNOTE=note, LONG=long, SEEDS=str(c["final"]["n"]), CELLS=str(len(run["grid"])), MOST=pct(Q["trust"]["most"]["mean"]), LEAST=pct(Q["trust"]["least"]["mean"]), B1=f"{Q['brier']['ours']:.3f}", B2=f"{Q['brier'][B0]:.3f}", ASK=asktxt, VIDEO=vid, DATA=json.dumps(data, separators=(",", ":")).replace("</", "<\\/")).items(): T = T.replace("{{" + k + "}}", v)
+assert "{{" not in T; open(out, "w").write(T); print(out, len(T) // 1024, "KB |", ct, "|", vd, "|", control, "|", long, "| demonstrator", round(demo, 3))
