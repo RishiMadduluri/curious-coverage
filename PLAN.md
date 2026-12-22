@@ -18,3 +18,11 @@
 - **Runs:** curious and uniform, seeds 10-15, 20 rounds x 300 episodes, everything else unchanged. (The code gains resume-after-preemption and a faster solver; the map's predictions agree with the old code to 4e-6.)
 - **Primary:** final exam success after 6,000 episodes, curious minus uniform, paired by seed, 95% t interval. **Secondary:** area under the curve; final success on exam cells with y >= 0.05.
 - The main comparison above keeps its own primary outcome and is reported whatever this shows.
+
+**Second comparison: self-placed practice (written 2026-12-22, before any pilot or comparison result with this method).** The first comparison's interim tie led to a diagnosis: once lifted, the brick reaches the bowl 78-88% of the time, but only 7% of varied attempts lift it, and they use 71% of practice. The change: the arm now places the brick itself. It takes the brick from an easy demo spot (dropped there with 3 mm / 3 degree error it is not told about), runs a pickup backwards to set it down at the chosen place, and aims the next pickup from the pose it remembers letting go at. It is never given the true resting pose.
+- **Cost:** a placement is one episode, whether or not it works, and the attempt that follows is another; so 300 episodes a round are 30 probes (the policy tries alone, same starts rule for every arm; these teach the map) and 120 lessons.
+- **Runs:** curious, uniform, random; seeds 20-29; 10 rounds x 300 episodes. Same exam. Only the choice of lesson places differs between arms.
+- **Tuning:** seed 99 only. Training steps per round (400 or 1200) = whichever uniform pilot ends with the better exam. Gate: the comparison runs only if that pilot reaches 35% after 6 rounds.
+- **Primary:** area under the coverage curve, curious minus uniform and curious minus random, paired by seed, 95% t intervals. **Secondary:** final exam success; calibration.
+- The first comparison is reported as it came out. The longer follow-up of the old method (seeds 10-15) is on hold, not run.
+- Known simplifications: the easy-spot pickup replays a demo; a placement that fails or tips the brick is detected from the simulator state and skipped (still charged).
