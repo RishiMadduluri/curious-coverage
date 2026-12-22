@@ -1,4 +1,4 @@
-"""Follow-ups in PLAN.md: matched control, longer budget, demo requests, and whether the map's confidence means anything.  followups.py <results branch dir> -> results/followups.json"""
+"""Follow-ups in docs/PLAN.md: matched control, longer budget, demo requests, and whether the map's confidence means anything.  followups.py <results branch dir> -> results/followups.json"""
 import sys, json, glob; sys.path[:0] = [".", "scripts"]
 import numpy as np
 from scipy import stats

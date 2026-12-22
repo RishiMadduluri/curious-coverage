@@ -55,11 +55,8 @@ def chart():
             band = Image.new("RGBA", c.size, (0, 0, 0, 0)); ImageDraw.Draw(band).polygon(P(hi) + P(lo)[::-1], fill=(*col, 34)); c.paste(Image.alpha_composite(c.convert("RGBA"), band).convert("RGB")); d = ImageDraw.Draw(c); d.line(P(m), fill=col, width=6 * k, joint="curve"); z = np.interp(g[-1], e, m); d.text(((X(g[-1]) + 22) * k, Y(z) * k), f"{100 * z:.0f}%", font=f(50, True), fill=INK, anchor="lm")
             if t > .98: d.text(((X(3000) + 150) * k, Y(z) * k), nm, font=f(32), fill=SOFT, anchor="lm")
         im = c.resize((W, H), Image.LANCZOS); yield words(im, "", "Curiosity about where to practice tied with an even sweep. Setting up the lesson is what mattered." if i > 135 else "", (i - 135) / 15, y=H - 200, x=x0)
-def end():
-    for i in range(105):
-        im = words(Image.new("RGB", (W, H), PAPER), "Curious coverage", "Rishi Madduluri, 2026. Everything here is simulation.", i / 14, y=400, x=190); d = ImageDraw.Draw(im); d.text((190, 960), "Arm model: MuJoCo Menagerie. Policy: ACT in LeRobot. Rendered in Blender. Code written with Claude.", font=F(26), fill=SOFT); yield im
 hero = clip("hero"); shot(plain(hero[:190], "A robot arm that\nsets up its own practice", "Simulation", 20))
 shot(quad("before", "It learned from 50 demos in one patch of table.", "Four starts it never saw. It misses all four."))
 p = clip("place"); shot(plain(p, "So it makes its own lessons", "It plays a pickup backwards to set the brick somewhere new."))
 shot(plain(held(clip("aimed"), 236), "It remembers where it let go", "Now it knows where to aim, and\nthe camera images become the lesson."))
-shot(lapse()); shot(quad("after", "3,000 practice episodes later", "The same four starts. No new demos.")); shot(chart()); shot(end()); enc.stdin.close(); enc.wait(); print(out, f"{count / FPS:.0f} s")
+shot(lapse()); shot(quad("after", "3,000 practice episodes later", "The same four starts. No new demos.")); shot(chart()); enc.stdin.close(); enc.wait(); print(out, f"{count / FPS:.0f} s")

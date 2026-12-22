@@ -1,4 +1,4 @@
-"""All comparisons in PLAN.md from finished runs.  analyze.py <runs dir> <out.json>   (one comparison per directory: runs/first = blind practice, runs/second = self-placed)"""
+"""All comparisons in docs/PLAN.md from finished runs.  analyze.py <runs dir> <out.json>   (one comparison per directory: runs/first = blind practice, runs/second = self-placed)"""
 import sys, json, glob, os; sys.path.insert(0, ".")
 import numpy as np
 from scipy import stats

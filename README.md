@@ -42,7 +42,7 @@ By distance from the arm's base (exploratory, three self-placed arms pooled):
 - **Curiosity did not beat an even sweep.** Choosing lesson places by expected coverage gain was the original idea. It tied with uniform and random practice in two separate comparisons, and none of the other choosing rules tried on tuning seeds beat uniform.
 - **The map is still informative.** It ranks the starts the policy will solve well above the ones it will not (exploratory; the split was chosen after seeing results).
 
-[PLAN.md](PLAN.md) has the analysis plan, with every change dated and written before the runs it covers.
+[docs/PLAN.md](docs/PLAN.md) has the analysis plan, with every change dated and written before the runs it covers.
 
 ## Simplifications to know about
 

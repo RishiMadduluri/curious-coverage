@@ -6,7 +6,7 @@
 #SBATCH -t 08:00:00
 #SBATCH -o /pub/%u/curious-coverage/logs/%x_%a.out
 #SBATCH --open-mode=append
-# Second comparison in PLAN.md; resumes after preemption.   sbatch -J placed_curious --array=20-29%3 cluster/main2.sh --arm curious
+# Second comparison in docs/PLAN.md; resumes after preemption.   sbatch -J placed_curious --array=20-29%3 cluster/main2.sh --arm curious
 . /pub/$USER/curious-coverage/code/cluster/env.sh; cd $P/code_v2; export OMP_NUM_THREADS=12
 N=${SLURM_JOB_NAME}_s$SLURM_ARRAY_TASK_ID; [ -f $P/runs/$N/policy.pt ] && { echo "$N already finished"; exit 0; }
 ST=$(python - <<PY
