@@ -1,0 +1,10 @@
+"""Fill the results block of README.md from results/*.json."""
+import json, re
+S, S1, Q = (json.load(open(f"results/{f}.json")) for f in ("second", "first", "followups")); f = lambda d: f"{100 * d['mean']:.0f}% [{100 * d['lo']:.0f}, {100 * d['hi']:.0f}]"; g = lambda d: f"{100 * d['mean']:+.1f} points [{100 * d['lo']:+.1f}, {100 * d['hi']:+.1f}]"          # noqa: E731
+rows = [("Starting policy", 0, S["arms"]["uniform"]["curve"][0], S["arms"]["uniform"]["final"]["n"])]
+if Q["control"]["diff"]: rows.append(("Blind practice, even sweep, same training steps", 3000, Q["control"]["blind"]["final"], Q["control"]["blind"]["final"]["n"]))
+rows += [(f"Self-placed practice, {n}", 3000, S["arms"][a]["final"], S["arms"][a]["final"]["n"]) for a, n in (("uniform", "even sweep"), ("random", "random places"), ("curious", "curious"))]
+if Q["long"]["diff"]: rows += [(f"Self-placed practice, {n}, longer", Q["long"][a]["episodes"][-1], Q["long"][a]["final"], Q["long"][a]["final"]["n"]) for a, n in (("uniform", "even sweep"), ("curious", "curious"))]
+t = "| | Practice episodes | Exam success | Seeds |\n|---|---|---|---|\n" + "".join(f"| {a} | {b:,} | {f(c)} | {n} |\n" for a, b, c, n in rows) + "\nThe demonstrator the lessons are bent from solves 76% of the same exam.\n\n| Comparison, paired by seed | Difference |\n|---|---|\n"
+D = [("Self-placed minus blind, final (matched control)", Q["control"]["diff"], "final"), ("Curious minus even sweep, area under the curve (primary)", S["paired"]["curious - uniform"], "auc"), ("Curious minus random, area under the curve (primary)", S["paired"]["curious - random"], "auc"), ("Curious minus even sweep, final, longer budget", Q["long"]["diff"], "final"), ("Demos where it asks minus demos at random places, final", Q["ask"]["diff"], "final"), ("First comparison (blind practice): curious minus even sweep, area", S1["paired"]["curious - uniform"], "auc")]
+t += "".join(f"| {n} | {g(d[k])} |\n" for n, d, k in D if d); s = open("README.md").read(); s = re.sub(r"<!-- results -->.*?(?=\n- \*\*Self-placing)", lambda m: "<!-- results -->\n" + t, s, flags=re.S); open("README.md", "w").write(s); print(t)

@@ -11,6 +11,22 @@ A simulated SO-101 arm that sets up its own practice. It starts with an ACT poli
 Exam: 378 fixed starts across brick position, rotation and light that no method practices on or sees. Intervals are 95% t intervals over seeds.
 
 <!-- results -->
+| | Practice episodes | Exam success | Seeds |
+|---|---|---|---|
+| Starting policy | 0 | 10% [10, 10] | 10 |
+| Blind practice, even sweep, same training steps | 3,000 | 32% [25, 39] | 6 |
+| Self-placed practice, even sweep | 3,000 | 65% [63, 66] | 10 |
+| Self-placed practice, random places | 3,000 | 65% [62, 67] | 10 |
+| Self-placed practice, curious | 3,000 | 63% [61, 65] | 10 |
+
+The demonstrator the lessons are bent from solves 76% of the same exam.
+
+| Comparison, paired by seed | Difference |
+|---|---|
+| Self-placed minus blind, final (matched control) | +32.8 points [+25.1, +40.6] |
+| Curious minus even sweep, area under the curve (primary) | -1.0 points [-2.7, +0.8] |
+| Curious minus random, area under the curve (primary) | +0.5 points [-1.1, +2.0] |
+| First comparison (blind practice): curious minus even sweep, area | -1.4 points [-6.3, +3.5] |
 
 - **Self-placing is what worked.** Blind practice (shifted versions of the policy's own plan) succeeds 5% of the time. A brick the arm placed itself is easy to aim at, because the arm remembers where it let go.
 - **Curiosity did not beat an even sweep.** Choosing lesson places by expected coverage gain was the original idea. It tied with uniform and random practice in two separate comparisons, and none of the other choosing rules tried on tuning seeds beat uniform.
@@ -31,6 +47,7 @@ Exam: 378 fixed starts across brick position, rotation and light that no method 
 python -m cc.loop --practice placed --arm uniform --steps 1200 --lr 1e-4 --seed 20     # one run, roughly half an hour on an A30
 python scripts/analyze.py runs/second results/second.json                              # one comparison
 python scripts/followups.py runs/hpc                                                   # control, longer budget, demo requests
+python scripts/readme.py                                                                # the tables above
 python site/build.py runs/hpc/placed_curious_s27/run.json site/index.html film.mp4     # the page
 ```
 

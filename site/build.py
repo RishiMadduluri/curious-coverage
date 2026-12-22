@@ -17,7 +17,7 @@ elif d["hi"] < 0: ct, vd = "An even sweep taught it more than curiosity", f"Choo
 else: ct, vd = "Curiosity did not beat an even sweep", f"I let the map pick the places where a lesson should open the most new ground. Over the whole budget it scored {100 * d['mean']:+.1f} points against an even sweep ({iv(d)}), and it finished level with random places too."
 r2 = S["paired"]["curious - random"]["auc"]; assert r2["lo"] < 0 < r2["hi"], "the sentence about random places needs rewriting"
 ctl = Q["control"]; blind = ctl["blind"] if ctl["diff"] else None; b = blind or S1["arms"]["uniform"]; df = ctl["diff"] and ctl["diff"]["final"]
-if df: control = f"With the same number of training steps and the same seeds, it ended {100 * df['mean']:.0f} points ahead of blind practice ({iv(df, 0)})."; note = f"Both lines practice on an even sweep of the table. Self-placed: {A['uniform']['final']['n']} seeds. Blind: {b['final']['n']} seeds, same training steps."
+if df: control = f"With the same number of training steps and the same seeds, self-placed practice ended {100 * df['mean']:.0f} points ahead of blind practice ({iv(df, 0)})."; note = f"Both lines practice on an even sweep of the table. Self-placed: {A['uniform']['final']['n']} seeds. Blind: {b['final']['n']} seeds, same training steps."
 else: control = ""; note = f"Both lines practice on an even sweep of the table. The blind runs ({b['final']['n']} seeds) used 400 training steps a round and the self-placed runs 1,200, so part of the gap could come from training longer."
 lg = Q["long"]; long = ""
 if lg["diff"]:
