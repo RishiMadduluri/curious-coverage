@@ -28,6 +28,10 @@ for a in P:
 out["brier"] = {k: float(np.mean(v)) for k, v in B.items()}; print(out["brier"])
 L = [h for a in P for r in P[a].values() for h in r["log"] if h["k"]]; out["lessons"] = dict(tried=len(L), placed=sum(h["placed"] for h in L), worked=sum(h["ok"] for h in L))
 V = [h["ok"] for a in P for f in glob.glob(f"{d}/{a}_s[0-9]/run.json") for h in json.load(open(f))["log"] if h["k"]]; out["blind_tries"] = dict(n=len(V), worked=float(np.mean(V)))      # varied attempts in the first comparison
+def places(R):                                                                                       # exploratory: where each way of choosing spent its lessons, and what came of them
+    Z = [(np.array([h["x"][0] for h in r["log"] if h["k"]]), np.array([h["ok"] for h in r["log"] if h["k"]], float)) for r in R]; m = lambda f: float(np.mean([f(x, y) for x, y in Z]))      # noqa: E731
+    return dict(far_share=m(lambda x, y: (x > .32).mean()), worked=m(lambda x, y: y.sum()), by_distance={f"{100 * a:.0f}-{100 * b:.0f} cm": m(lambda x, y: y[(x >= a) & (x < b)].mean()) for a, b in ((.17, .22), (.22, .27), (.27, .32), (.32, .38))})
+out["places"] = {a: places(P[a].values()) for a in P}; print(out["places"])
 json.dump(out, open("results/followups.json", "w"), indent=1)
 for k in ("control", "long", "ask"): print(k, {n: (f"{v['final']['mean']:.3f} [{v['final']['lo']:.3f},{v['final']['hi']:.3f}] n={v['final']['n']}" if v and "final" in v else v if n not in ("requests", "delivered") else len(v)) for n, v in out[k].items()})
 print(out["ask"]["delivered"], {k: np.round(v, 2).tolist() for k, v in out["reach"].items() if k != "last"}, out["reach"]["last"])

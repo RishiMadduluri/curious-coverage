@@ -11,7 +11,7 @@ A robot arm that sets up its own practice. It starts with a policy trained on 50
 ## Main takeaways
 
 - **Setting up its own practice works.** The arm goes from solving 10% of unseen starts to about 64% in 3,000 practice episodes, with no new demos. Blind practice with the same training reaches 32%. With 9,000 episodes on an even sweep it reaches 74%, close to the 76% of the demonstrator its lessons come from.
-- **Curiosity did not help.** Letting the map choose where to practice tied with an even sweep and with random places. That was the original idea, and it did not hold up.
+- **Where it practices mattered less than how.** Letting the map choose the places tied with an even sweep and with random places. The likely reason is that lessons work about equally well almost everywhere the arm can reach, so there was little to choose between. [More on why](#why-choosing-places-made-no-difference).
 - **The map knows what the arm can do.** The arm solves 79% of the quarter of starts the map trusts most, and 34% of the quarter it trusts least.
 - **It found where its teacher stops.** When stuck, the arm asked for demos only at the far edge of the table, where the simulated demonstrator fails too. Practice still took the farthest row from 0% to 26%.
 
@@ -37,6 +37,13 @@ Blind practice tries shifted versions of the policy's own plan, and 5% of those 
 ![Curious, even sweep and random practice end at 63%, 65% and 65%](media/choosing_places.png)
 
 Choosing places by expected gain tied with both alternatives in two separate comparisons. None of the other choosing rules tried on tuning seeds beat an even sweep.
+
+### Why choosing places made no difference
+
+- **There was little to choose between.** Up to 32 cm from the base, 71% to 76% of lessons worked, wherever they were. A smart choice pays off when some places teach much more than others.
+- **Curiosity spent more on the hardest edge.** It put 28% of its lessons beyond 32 cm, against 20% for the other two, and only about 4% of lessons work out there. It ended each run with about 640 successful lessons, against about 710.
+
+This is the most likely explanation from the logs, worked out after seeing the results. It has not been tested on its own.
 
 ![Success by distance for the demonstrator and the arm, and by how much the map trusts a start](media/distance_and_trust.png)
 
@@ -76,8 +83,6 @@ By distance from the arm's base (exploratory, three self-placed arms pooled):
 **Demo requests: no answer yet.** Over 5 runs the arm asked for a demo 44 times, always at the far edge of the table, and the simulated demonstrator failed at every one of those places. No requested demo was delivered (25 of 40 at random places were), so the planned comparison does not test whether asking helps, and its difference is not reported as a result. The numbers are in `results/followups.json`.
 <!-- /results -->
 
-[docs/PLAN.md](docs/PLAN.md) has the analysis plan, with every change dated.
-
 ## Simplifications to know about
 
 - Each lesson begins with the brick at a spot from the demos, with 3 mm / 3 degrees of error the arm is not told about.
@@ -96,7 +101,7 @@ python scripts/figures.py && python scripts/readme.py                           
 
 `cc/` holds the loop, map, policy and simulator wrapper; `film/` the Blender shots and the cut; `cluster/` the HPC jobs; `base/` a frozen copy of the parts of `so101-sim2real` it builds on.
 
-## Related work
+## Related work and inspirations
 
 [Reverse to Advance](https://arxiv.org/abs/2607.13455) learns hard skills from reversed easy ones. [MEDAL++](https://arxiv.org/abs/2303.01488) and [RADAR](https://arxiv.org/abs/2603.11811) let robots reset their own scene. [AIMS-VLA](https://arxiv.org/abs/2612.08215) uses a Gaussian process to choose where to try next, for a frozen policy.
 
