@@ -60,7 +60,7 @@ These last two charts are exploratory: the splits were chosen after seeing resul
 | Self-placed practice, random places | 3,000 | 65% [62, 67] | 10 |
 | Self-placed practice, curious | 3,000 | 63% [61, 65] | 10 |
 | Self-placed practice, even sweep, longer | 9,000 | 74% [73, 76] | 5 |
-| Self-placed practice, curious, longer | 9,000 | 73% [70, 76] | 4 |
+| Self-placed practice, curious, longer | 9,000 | 73% [71, 75] | 5 |
 
 The demonstrator the lessons are bent from solves 76% of the same exam.
 
@@ -69,7 +69,7 @@ The demonstrator the lessons are bent from solves 76% of the same exam.
 | Self-placed minus blind, final (matched control) | +32.8 points [+25.1, +40.6] | 6 |
 | Curious minus even sweep, area under the curve (primary) | -1.0 points [-2.7, +0.8] | 10 |
 | Curious minus random, area under the curve (primary) | +0.5 points [-1.1, +2.0] | 10 |
-| Curious minus even sweep, final, longer budget | -1.8 points [-5.0, +1.4] | 4 |
+| Curious minus even sweep, final, longer budget | -1.7 points [-3.9, +0.5] | 5 |
 | First comparison (blind practice): curious minus even sweep, area | -1.4 points [-6.3, +3.5] | 6 |
 
 By distance from the arm's base (exploratory, three self-placed arms pooled):
