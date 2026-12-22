@@ -28,6 +28,16 @@ The demonstrator the lessons are bent from solves 76% of the same exam.
 | Curious minus random, area under the curve (primary) | +0.5 points [-1.1, +2.0] |
 | First comparison (blind practice): curious minus even sweep, area | -1.4 points [-6.3, +3.5] |
 
+By distance from the arm's base (exploratory, three self-placed arms pooled):
+
+| | 19 cm | 22 cm | 25 cm | 29 cm | 32 cm | 35 cm |
+|---|---|---|---|---|---|---|
+| Demonstrator | 100% | 100% | 100% | 100% | 57% | 0% |
+| Starting policy | 0% | 11% | 16% | 23% | 10% | 0% |
+| After 3,000 episodes | 76% | 78% | 74% | 63% | 67% | 26% |
+
+**Demo requests: no answer yet.** Over 4 runs the arm asked for a demo 35 times, always at the far edge of the table, and the simulated demonstrator failed at every one of those places. No requested demo was delivered (25 of 40 at random places were), so the planned comparison does not test whether asking helps, and its difference is not reported as a result. The numbers are in `results/followups.json`.
+
 - **Self-placing is what worked.** Blind practice (shifted versions of the policy's own plan) succeeds 5% of the time. A brick the arm placed itself is easy to aim at, because the arm remembers where it let go.
 - **Curiosity did not beat an even sweep.** Choosing lesson places by expected coverage gain was the original idea. It tied with uniform and random practice in two separate comparisons, and none of the other choosing rules tried on tuning seeds beat uniform.
 - **The map is still informative.** It ranks the starts the policy will solve well above the ones it will not (exploratory; the split was chosen after seeing results).

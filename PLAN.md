@@ -32,3 +32,6 @@
 - **Longer budget.** Self-placed, uniform and curious, seeds 40-44, 30 rounds x 300 (9,000 episodes). Question: does it approach the demonstrator's 76%, and does curious pull ahead late? Primary: final exam success, reported per arm and paired.
 - **Demo requests with self-placed practice.** Curious plus one demo a round where the robot is stuck, against curious plus one demo a round at a random place; seeds 20-24. Primary: final exam success, paired. The request rule may never fire if lessons work everywhere; if so, that is reported.
 - **Exploratory, not pre-registered:** whether the map's confidence picks out the starts the policy will solve (exam success in the most and least trusted quarter of cells).
+
+## Outcome note on demo requests (2026-12-22, written after seeing four of five seeds)
+Every request landed 33-35 cm from the base, where the simulated demonstrator fails (exam: 100% up to 29 cm, 57% at 32 cm, 0% at 35 cm). No requested demo was delivered, so `placed_ask` is in effect curious practice without demos, and `placed_ask` minus `placed_rdemo` does not test asking. It stays in `results/followups.json` and is not presented as a test of asking. The table of success by distance is exploratory.

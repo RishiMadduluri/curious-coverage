@@ -242,16 +242,1910 @@
   }
  },
  "long": {
-  "uniform": null,
-  "curious": null,
+  "uniform": {
+   "episodes": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5100,
+    5400,
+    5700,
+    6000,
+    6300,
+    6600,
+    6900,
+    7200,
+    7500,
+    7800,
+    8100,
+    8400,
+    8700,
+    9000
+   ],
+   "curve": [
+    {
+     "mean": 0.09947089947089946,
+     "lo": 0.09767172650619509,
+     "hi": 0.10127007243560383,
+     "n": 5,
+     "each": [
+      0.1005,
+      0.0979,
+      0.1005,
+      0.1005,
+      0.0979
+     ]
+    },
+    {
+     "mean": 0.38465608465608464,
+     "lo": 0.3200526628050745,
+     "hi": 0.4492595065070948,
+     "n": 5,
+     "each": [
+      0.3995,
+      0.4048,
+      0.3995,
+      0.2937,
+      0.4259
+     ]
+    },
+    {
+     "mean": 0.45873015873015877,
+     "lo": 0.37915869596779855,
+     "hi": 0.538301621492519,
+     "n": 5,
+     "each": [
+      0.4788,
+      0.4709,
+      0.4762,
+      0.3492,
+      0.5185
+     ]
+    },
+    {
+     "mean": 0.49682539682539684,
+     "lo": 0.44429899481760493,
+     "hi": 0.5493517988331887,
+     "n": 5,
+     "each": [
+      0.5026,
+      0.5053,
+      0.5106,
+      0.4259,
+      0.5397
+     ]
+    },
+    {
+     "mean": 0.5402116402116401,
+     "lo": 0.4823576675644784,
+     "hi": 0.5980656128588019,
+     "n": 5,
+     "each": [
+      0.545,
+      0.5556,
+      0.5212,
+      0.4762,
+      0.6032
+     ]
+    },
+    {
+     "mean": 0.5603174603174603,
+     "lo": 0.5046980813076863,
+     "hi": 0.6159368393272343,
+     "n": 5,
+     "each": [
+      0.545,
+      0.5767,
+      0.6005,
+      0.4894,
+      0.5899
+     ]
+    },
+    {
+     "mean": 0.5947089947089947,
+     "lo": 0.5712046975221351,
+     "hi": 0.6182132918958544,
+     "n": 5,
+     "each": [
+      0.5979,
+      0.5873,
+      0.6138,
+      0.5661,
+      0.6085
+     ]
+    },
+    {
+     "mean": 0.598941798941799,
+     "lo": 0.5869623150008999,
+     "hi": 0.6109212828826981,
+     "n": 5,
+     "each": [
+      0.6058,
+      0.5926,
+      0.5979,
+      0.5873,
+      0.6111
+     ]
+    },
+    {
+     "mean": 0.6126984126984126,
+     "lo": 0.5813115665954625,
+     "hi": 0.6440852588013628,
+     "n": 5,
+     "each": [
+      0.5952,
+      0.5899,
+      0.6402,
+      0.5979,
+      0.6402
+     ]
+    },
+    {
+     "mean": 0.6222222222222222,
+     "lo": 0.5937368952133556,
+     "hi": 0.6507075492310889,
+     "n": 5,
+     "each": [
+      0.6402,
+      0.6032,
+      0.619,
+      0.5979,
+      0.6508
+     ]
+    },
+    {
+     "mean": 0.6523809523809524,
+     "lo": 0.6143138083310512,
+     "hi": 0.6904480964308536,
+     "n": 5,
+     "each": [
+      0.6958,
+      0.6243,
+      0.6561,
+      0.6217,
+      0.664
+     ]
+    },
+    {
+     "mean": 0.6470899470899472,
+     "lo": 0.5818632064172549,
+     "hi": 0.7123166877626395,
+     "n": 5,
+     "each": [
+      0.6667,
+      0.582,
+      0.6958,
+      0.6005,
+      0.6905
+     ]
+    },
+    {
+     "mean": 0.6931216931216931,
+     "lo": 0.6808310019291789,
+     "hi": 0.7054123843142074,
+     "n": 5,
+     "each": [
+      0.6931,
+      0.6825,
+      0.6878,
+      0.6931,
+      0.709
+     ]
+    },
+    {
+     "mean": 0.6835978835978835,
+     "lo": 0.6541624754663532,
+     "hi": 0.7130332917294139,
+     "n": 5,
+     "each": [
+      0.6878,
+      0.664,
+      0.6958,
+      0.6561,
+      0.7143
+     ]
+    },
+    {
+     "mean": 0.6761904761904762,
+     "lo": 0.619362047544035,
+     "hi": 0.7330189048369175,
+     "n": 5,
+     "each": [
+      0.7143,
+      0.6667,
+      0.7196,
+      0.6058,
+      0.6746
+     ]
+    },
+    {
+     "mean": 0.6910052910052908,
+     "lo": 0.6482773004919908,
+     "hi": 0.7337332815185909,
+     "n": 5,
+     "each": [
+      0.6878,
+      0.6878,
+      0.7037,
+      0.6402,
+      0.7354
+     ]
+    },
+    {
+     "mean": 0.6751322751322751,
+     "lo": 0.6230183365317575,
+     "hi": 0.7272462137327927,
+     "n": 5,
+     "each": [
+      0.7116,
+      0.6958,
+      0.709,
+      0.6296,
+      0.6296
+     ]
+    },
+    {
+     "mean": 0.711111111111111,
+     "lo": 0.678642809545256,
+     "hi": 0.743579412676966,
+     "n": 5,
+     "each": [
+      0.7169,
+      0.7116,
+      0.7302,
+      0.6667,
+      0.7302
+     ]
+    },
+    {
+     "mean": 0.6904761904761905,
+     "lo": 0.6643004394099448,
+     "hi": 0.7166519415424362,
+     "n": 5,
+     "each": [
+      0.7011,
+      0.6905,
+      0.7196,
+      0.6667,
+      0.6746
+     ]
+    },
+    {
+     "mean": 0.7052910052910053,
+     "lo": 0.6651542562452482,
+     "hi": 0.7454277543367624,
+     "n": 5,
+     "each": [
+      0.6958,
+      0.7196,
+      0.7354,
+      0.6534,
+      0.7222
+     ]
+    },
+    {
+     "mean": 0.7031746031746031,
+     "lo": 0.677164261354532,
+     "hi": 0.7291849449946742,
+     "n": 5,
+     "each": [
+      0.7169,
+      0.6905,
+      0.7328,
+      0.6825,
+      0.6931
+     ]
+    },
+    {
+     "mean": 0.7153439153439154,
+     "lo": 0.6746730543327721,
+     "hi": 0.7560147763550586,
+     "n": 5,
+     "each": [
+      0.709,
+      0.7143,
+      0.7698,
+      0.6825,
+      0.7011
+     ]
+    },
+    {
+     "mean": 0.7190476190476192,
+     "lo": 0.669698651761648,
+     "hi": 0.7683965863335903,
+     "n": 5,
+     "each": [
+      0.7275,
+      0.7487,
+      0.7593,
+      0.6614,
+      0.6984
+     ]
+    },
+    {
+     "mean": 0.7317460317460318,
+     "lo": 0.6915421306555867,
+     "hi": 0.771949932836477,
+     "n": 5,
+     "each": [
+      0.7302,
+      0.7513,
+      0.7725,
+      0.6878,
+      0.7169
+     ]
+    },
+    {
+     "mean": 0.7121693121693122,
+     "lo": 0.669758158227647,
+     "hi": 0.7545804661109775,
+     "n": 5,
+     "each": [
+      0.7354,
+      0.7381,
+      0.7354,
+      0.664,
+      0.6878
+     ]
+    },
+    {
+     "mean": 0.7333333333333333,
+     "lo": 0.7013674081472532,
+     "hi": 0.7652992585194134,
+     "n": 5,
+     "each": [
+      0.7328,
+      0.7725,
+      0.7249,
+      0.7011,
+      0.7354
+     ]
+    },
+    {
+     "mean": 0.7333333333333333,
+     "lo": 0.6949275571665727,
+     "hi": 0.7717391095000938,
+     "n": 5,
+     "each": [
+      0.7487,
+      0.7672,
+      0.7487,
+      0.6931,
+      0.709
+     ]
+    },
+    {
+     "mean": 0.7275132275132277,
+     "lo": 0.6830162693402095,
+     "hi": 0.7720101856862458,
+     "n": 5,
+     "each": [
+      0.7487,
+      0.7513,
+      0.7593,
+      0.6984,
+      0.6799
+     ]
+    },
+    {
+     "mean": 0.7195767195767196,
+     "lo": 0.6840459004305188,
+     "hi": 0.7551075387229205,
+     "n": 5,
+     "each": [
+      0.7434,
+      0.7169,
+      0.7487,
+      0.6772,
+      0.7116
+     ]
+    },
+    {
+     "mean": 0.7264550264550265,
+     "lo": 0.6918784357253105,
+     "hi": 0.7610316171847424,
+     "n": 5,
+     "each": [
+      0.7407,
+      0.7275,
+      0.7619,
+      0.7143,
+      0.6878
+     ]
+    },
+    {
+     "mean": 0.7433862433862434,
+     "lo": 0.7315426370041764,
+     "hi": 0.7552298497683103,
+     "n": 5,
+     "each": [
+      0.7566,
+      0.7407,
+      0.7434,
+      0.746,
+      0.7302
+     ]
+    }
+   ],
+   "final": {
+    "mean": 0.7433862433862434,
+    "lo": 0.7315426370041764,
+    "hi": 0.7552298497683103,
+    "n": 5,
+    "each": [
+     0.7566,
+     0.7407,
+     0.7434,
+     0.746,
+     0.7302
+    ]
+   },
+   "auc": {
+    "mean": 0.6445943562610228,
+    "lo": 0.6148135345284292,
+    "hi": 0.6743751779936163,
+    "n": 5,
+    "each": [
+     0.6548,
+     0.647,
+     0.6656,
+     0.6034,
+     0.6522
+    ]
+   },
+   "seeds": [
+    40,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  "curious": {
+   "episodes": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5100,
+    5400,
+    5700,
+    6000,
+    6300,
+    6600,
+    6900,
+    7200,
+    7500,
+    7800,
+    8100,
+    8400,
+    8700,
+    9000
+   ],
+   "curve": [
+    {
+     "mean": 0.09523809523809523,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.0952
+     ]
+    },
+    {
+     "mean": 0.3915343915343915,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.3915
+     ]
+    },
+    {
+     "mean": 0.4312169312169312,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.4312
+     ]
+    },
+    {
+     "mean": 0.4947089947089947,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.4947
+     ]
+    },
+    {
+     "mean": 0.5423280423280423,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5423
+     ]
+    },
+    {
+     "mean": 0.5608465608465608,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5608
+     ]
+    },
+    {
+     "mean": 0.5687830687830688,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5688
+     ]
+    },
+    {
+     "mean": 0.5608465608465608,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5608
+     ]
+    },
+    {
+     "mean": 0.6031746031746031,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6032
+     ]
+    },
+    {
+     "mean": 0.5793650793650794,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5794
+     ]
+    },
+    {
+     "mean": 0.5873015873015873,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.5873
+     ]
+    },
+    {
+     "mean": 0.6243386243386243,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6243
+     ]
+    },
+    {
+     "mean": 0.6349206349206349,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6349
+     ]
+    },
+    {
+     "mean": 0.6243386243386243,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6243
+     ]
+    },
+    {
+     "mean": 0.6613756613756614,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6614
+     ]
+    },
+    {
+     "mean": 0.6640211640211641,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.664
+     ]
+    },
+    {
+     "mean": 0.6481481481481481,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6481
+     ]
+    },
+    {
+     "mean": 0.6402116402116402,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6402
+     ]
+    },
+    {
+     "mean": 0.6455026455026455,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6455
+     ]
+    },
+    {
+     "mean": 0.6455026455026455,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6455
+     ]
+    },
+    {
+     "mean": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6667
+     ]
+    },
+    {
+     "mean": 0.6772486772486772,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6772
+     ]
+    },
+    {
+     "mean": 0.7116402116402116,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.7116
+     ]
+    },
+    {
+     "mean": 0.6904761904761905,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6905
+     ]
+    },
+    {
+     "mean": 0.7275132275132276,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.7275
+     ]
+    },
+    {
+     "mean": 0.671957671957672,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.672
+     ]
+    },
+    {
+     "mean": 0.6798941798941799,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6799
+     ]
+    },
+    {
+     "mean": 0.716931216931217,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.7169
+     ]
+    },
+    {
+     "mean": 0.6587301587301587,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6587
+     ]
+    },
+    {
+     "mean": 0.6984126984126984,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.6984
+     ]
+    },
+    {
+     "mean": 0.7142857142857143,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 1,
+     "each": [
+      0.7143
+     ]
+    }
+   ],
+   "final": {
+    "mean": 0.7142857142857143,
+    "lo": NaN,
+    "hi": NaN,
+    "n": 1,
+    "each": [
+     0.7143
+    ]
+   },
+   "auc": {
+    "mean": 0.6137566137566137,
+    "lo": NaN,
+    "hi": NaN,
+    "n": 1,
+    "each": [
+     0.6138
+    ]
+   },
+   "seeds": [
+    40
+   ]
+  },
   "diff": null
  },
  "ask": {
-  "ask": null,
-  "random": null,
-  "diff": null,
-  "none": null,
-  "requests": []
+  "ask": {
+   "episodes": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000
+   ],
+   "curve": [
+    {
+     "mean": 0.09722222222222221,
+     "lo": 0.09511742969227267,
+     "hi": 0.09932701475217175,
+     "n": 4,
+     "each": [
+      0.0979,
+      0.0952,
+      0.0979,
+      0.0979
+     ]
+    },
+    {
+     "mean": 0.4239417989417989,
+     "lo": 0.38193373957621596,
+     "hi": 0.46594985830738184,
+     "n": 4,
+     "each": [
+      0.4233,
+      0.3889,
+      0.4312,
+      0.4524
+     ]
+    },
+    {
+     "mean": 0.460978835978836,
+     "lo": 0.3807846753592451,
+     "hi": 0.5411729965984269,
+     "n": 4,
+     "each": [
+      0.4497,
+      0.4206,
+      0.4392,
+      0.5344
+     ]
+    },
+    {
+     "mean": 0.5105820105820106,
+     "lo": 0.4914449819434036,
+     "hi": 0.5297190392206176,
+     "n": 4,
+     "each": [
+      0.4974,
+      0.5079,
+      0.5106,
+      0.5265
+     ]
+    },
+    {
+     "mean": 0.5059523809523809,
+     "lo": 0.45681550458847664,
+     "hi": 0.5550892573162852,
+     "n": 4,
+     "each": [
+      0.4735,
+      0.5053,
+      0.4974,
+      0.5476
+     ]
+    },
+    {
+     "mean": 0.5608465608465608,
+     "lo": 0.5466749858129255,
+     "hi": 0.5750181358801961,
+     "n": 4,
+     "each": [
+      0.5582,
+      0.5503,
+      0.5635,
+      0.5714
+     ]
+    },
+    {
+     "mean": 0.5502645502645502,
+     "lo": 0.4943124237647214,
+     "hi": 0.6062166767643791,
+     "n": 4,
+     "each": [
+      0.5265,
+      0.5979,
+      0.5212,
+      0.5556
+     ]
+    },
+    {
+     "mean": 0.6051587301587301,
+     "lo": 0.54183979781864,
+     "hi": 0.6684776624988202,
+     "n": 4,
+     "each": [
+      0.6138,
+      0.6111,
+      0.5503,
+      0.6455
+     ]
+    },
+    {
+     "mean": 0.6038359788359788,
+     "lo": 0.5828231626940359,
+     "hi": 0.6248487949779218,
+     "n": 4,
+     "each": [
+      0.5952,
+      0.6217,
+      0.5926,
+      0.6058
+     ]
+    },
+    {
+     "mean": 0.6111111111111112,
+     "lo": 0.5847101543580564,
+     "hi": 0.6375120678641659,
+     "n": 4,
+     "each": [
+      0.5899,
+      0.6243,
+      0.6058,
+      0.6243
+     ]
+    },
+    {
+     "mean": 0.6177248677248678,
+     "lo": 0.5937881538142035,
+     "hi": 0.6416615816355321,
+     "n": 4,
+     "each": [
+      0.6085,
+      0.6402,
+      0.6111,
+      0.6111
+     ]
+    }
+   ],
+   "final": {
+    "mean": 0.6177248677248678,
+    "lo": 0.5937881538142035,
+    "hi": 0.6416615816355321,
+    "n": 4,
+    "each": [
+     0.6085,
+     0.6402,
+     0.6111,
+     0.6111
+    ]
+   },
+   "auc": {
+    "mean": 0.5190145502645503,
+    "lo": 0.4931433620772955,
+    "hi": 0.5448857384518052,
+    "n": 4,
+    "each": [
+     0.5081,
+     0.5196,
+     0.5066,
+     0.5418
+    ]
+   },
+   "seeds": [
+    20,
+    21,
+    22,
+    24
+   ]
+  },
+  "random": {
+   "episodes": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000
+   ],
+   "curve": [
+    {
+     "mean": 0.09986772486772486,
+     "lo": 0.09583735401897138,
+     "hi": 0.10389809571647833,
+     "n": 4,
+     "each": [
+      0.1005,
+      0.0979,
+      0.1032,
+      0.0979
+     ]
+    },
+    {
+     "mean": 0.408068783068783,
+     "lo": 0.33360353561297673,
+     "hi": 0.4825340305245893,
+     "n": 4,
+     "each": [
+      0.3545,
+      0.4101,
+      0.3995,
+      0.4683
+     ]
+    },
+    {
+     "mean": 0.47023809523809523,
+     "lo": 0.40232795012346023,
+     "hi": 0.5381482403527302,
+     "n": 4,
+     "each": [
+      0.4206,
+      0.4603,
+      0.4762,
+      0.5238
+     ]
+    },
+    {
+     "mean": 0.5105820105820106,
+     "lo": 0.4628321272965027,
+     "hi": 0.5583318938675185,
+     "n": 4,
+     "each": [
+      0.5159,
+      0.4815,
+      0.4947,
+      0.5503
+     ]
+    },
+    {
+     "mean": 0.5304232804232805,
+     "lo": 0.4822423772008952,
+     "hi": 0.5786041836456658,
+     "n": 4,
+     "each": [
+      0.5185,
+      0.537,
+      0.4974,
+      0.5688
+     ]
+    },
+    {
+     "mean": 0.546957671957672,
+     "lo": 0.48828717009651446,
+     "hi": 0.6056281738188295,
+     "n": 4,
+     "each": [
+      0.5503,
+      0.5423,
+      0.5026,
+      0.5926
+     ]
+    },
+    {
+     "mean": 0.5476190476190477,
+     "lo": 0.4595189591235291,
+     "hi": 0.6357191361145662,
+     "n": 4,
+     "each": [
+      0.5317,
+      0.5185,
+      0.5106,
+      0.6296
+     ]
+    },
+    {
+     "mean": 0.585978835978836,
+     "lo": 0.5194638397348369,
+     "hi": 0.6524938322228352,
+     "n": 4,
+     "each": [
+      0.5899,
+      0.5741,
+      0.5397,
+      0.6402
+     ]
+    },
+    {
+     "mean": 0.6164021164021163,
+     "lo": 0.5963604827893613,
+     "hi": 0.6364437500148713,
+     "n": 4,
+     "each": [
+      0.6085,
+      0.6349,
+      0.6085,
+      0.6138
+     ]
+    },
+    {
+     "mean": 0.6071428571428572,
+     "lo": 0.5799701024238026,
+     "hi": 0.6343156118619118,
+     "n": 4,
+     "each": [
+      0.5847,
+      0.619,
+      0.6032,
+      0.6217
+     ]
+    },
+    {
+     "mean": 0.6329365079365079,
+     "lo": 0.5765244031912994,
+     "hi": 0.6893486126817164,
+     "n": 4,
+     "each": [
+      0.6085,
+      0.6455,
+      0.6005,
+      0.6772
+     ]
+    }
+   ],
+   "final": {
+    "mean": 0.6329365079365079,
+    "lo": 0.5765244031912994,
+    "hi": 0.6893486126817164,
+    "n": 4,
+    "each": [
+     0.6085,
+     0.6455,
+     0.6005,
+     0.6772
+    ]
+   },
+   "auc": {
+    "mean": 0.5189814814814815,
+    "lo": 0.4744266146074991,
+    "hi": 0.563536348355464,
+    "n": 4,
+    "each": [
+     0.5029,
+     0.5149,
+     0.4984,
+     0.5597
+    ]
+   },
+   "seeds": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "diff": {
+   "final": {
+    "mean": -0.022927689594356204,
+    "lo": -0.1469820669558009,
+    "hi": 0.10112668776708851,
+    "n": 3,
+    "each": [
+     0.0317,
+     -0.0344,
+     -0.0661
+    ],
+    "p": 0.5098699822931834
+   },
+   "auc": {
+    "mean": -0.0031746031746031265,
+    "lo": -0.04746843848906286,
+    "hi": 0.041119232139856604,
+    "n": 3,
+    "each": [
+     0.0167,
+     -0.0083,
+     -0.0179
+    ],
+    "p": 0.78695054348348
+   }
+  },
+  "none": {
+   "final": {
+    "mean": -0.00727513227513224,
+    "lo": -0.0750982409616738,
+    "hi": 0.06054797641140933,
+    "n": 4,
+    "each": [
+     -0.0397,
+     0.037,
+     0.0212,
+     -0.0476
+    ],
+    "p": 0.7553371201152349
+   },
+   "auc": {
+    "mean": 0.009292328042328046,
+    "lo": -0.02261796265077138,
+    "hi": 0.04120261873542747,
+    "n": 4,
+    "each": [
+     -0.02,
+     0.0167,
+     0.0149,
+     0.0255
+    ],
+    "p": 0.42242026158057727
+   }
+  },
+  "requests": [
+   {
+    "x": [
+     0.354249196973827,
+     0.04058920991767191,
+     -30.628924060792464,
+     0.8290127133136216
+    ],
+    "round": 1,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.015463081982827082,
+    "coverage_gain": 0.0033478186458778835,
+    "nearest_known": 2.0373533221805227,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 2% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 2,
+    "tried": 7,
+    "succeeded": 0,
+    "crack_chance": 0.011222797870743421,
+    "coverage_gain": 0.002798173757169646,
+    "nearest_known": 1.938744366975993,
+    "why": "I tried 7 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 3,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.009856230484377556,
+    "coverage_gain": 0.0024304034423450636,
+    "nearest_known": 1.8767967165190396,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3513119738133056,
+     -0.03327179746646132,
+     -28.804184539532397,
+     0.6540006370118767
+    ],
+    "round": 4,
+    "tried": 11,
+    "succeeded": 0,
+    "crack_chance": 0.006586905682621605,
+    "coverage_gain": 0.003025133965335581,
+    "nearest_known": 1.7956071179397652,
+    "why": "I tried 11 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 5,
+    "tried": 9,
+    "succeeded": 0,
+    "crack_chance": 0.005615768250066903,
+    "coverage_gain": 0.0030447475354635004,
+    "nearest_known": 2.0357642615092906,
+    "why": "I tried 9 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3513119738133056,
+     -0.03327179746646132,
+     -28.804184539532397,
+     0.6540006370118767
+    ],
+    "round": 6,
+    "tried": 11,
+    "succeeded": 0,
+    "crack_chance": 0.002806978484349644,
+    "coverage_gain": 0.003253104018454131,
+    "nearest_known": 1.878286225282848,
+    "why": "I tried 11 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3513119738133056,
+     -0.03327179746646132,
+     -28.804184539532397,
+     0.6540006370118767
+    ],
+    "round": 7,
+    "tried": 13,
+    "succeeded": 0,
+    "crack_chance": 0.002629629546375481,
+    "coverage_gain": 0.002570826391258725,
+    "nearest_known": 1.7833440017022162,
+    "why": "I tried 13 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.3513119738133056,
+     -0.03327179746646132,
+     -28.804184539532397,
+     0.6540006370118767
+    ],
+    "round": 8,
+    "tried": 16,
+    "succeeded": 0,
+    "crack_chance": 0.002708274382916653,
+    "coverage_gain": 0.002322843240897624,
+    "nearest_known": 1.7352908121592,
+    "why": "I tried 16 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.34592376289276217,
+     -0.014542227388134113,
+     -11.383542727846333,
+     0.5614276352955225
+    ],
+    "round": 9,
+    "tried": 8,
+    "succeeded": 0,
+    "crack_chance": 0.002294642596236399,
+    "coverage_gain": 0.0021970278568212084,
+    "nearest_known": 1.2433009781243722,
+    "why": "I tried 8 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 20
+   },
+   {
+    "x": [
+     0.354249196973827,
+     0.04058920991767191,
+     -30.628924060792464,
+     0.8290127133136216
+    ],
+    "round": 1,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.021724280559976942,
+    "coverage_gain": 0.0016436201951592613,
+    "nearest_known": 1.871114535125172,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 2% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.354249196973827,
+     0.04058920991767191,
+     -30.628924060792464,
+     0.8290127133136216
+    ],
+    "round": 2,
+    "tried": 8,
+    "succeeded": 0,
+    "crack_chance": 0.013987465887381544,
+    "coverage_gain": 0.0013777496836709197,
+    "nearest_known": 1.7595616061029158,
+    "why": "I tried 8 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 3,
+    "tried": 7,
+    "succeeded": 0,
+    "crack_chance": 0.01282609281117514,
+    "coverage_gain": 0.0009293595199349277,
+    "nearest_known": 1.4804540540564632,
+    "why": "I tried 7 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.35205317900488764,
+     -0.09326298210909767,
+     -17.435406937704016,
+     0.6863518558835611
+    ],
+    "round": 4,
+    "tried": 9,
+    "succeeded": 0,
+    "crack_chance": 0.013233715284801512,
+    "coverage_gain": 0.0009773157588417512,
+    "nearest_known": 1.3768969352133382,
+    "why": "I tried 9 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 5,
+    "tried": 11,
+    "succeeded": 0,
+    "crack_chance": 0.007977452685577,
+    "coverage_gain": 0.0010829215832749476,
+    "nearest_known": 1.3849628961003826,
+    "why": "I tried 11 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 6,
+    "tried": 14,
+    "succeeded": 0,
+    "crack_chance": 0.0046219160597814985,
+    "coverage_gain": 0.0014924153563484123,
+    "nearest_known": 1.5728584518945115,
+    "why": "I tried 14 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3375055883929185,
+     -0.0714820661941544,
+     -4.958826262996439,
+     0.8745330364454307
+    ],
+    "round": 7,
+    "tried": 13,
+    "succeeded": 0,
+    "crack_chance": 0.006229371882166681,
+    "coverage_gain": 0.0013312901970333642,
+    "nearest_known": 1.0297891720155765,
+    "why": "I tried 13 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 8,
+    "tried": 26,
+    "succeeded": 0,
+    "crack_chance": 0.0029091641633874053,
+    "coverage_gain": 0.0012464488298574463,
+    "nearest_known": 1.4061397726934959,
+    "why": "I tried 26 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.1 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.3513119738133056,
+     -0.03327179746646132,
+     -28.804184539532397,
+     0.6540006370118767
+    ],
+    "round": 9,
+    "tried": 35,
+    "succeeded": 0,
+    "crack_chance": 0.0018547981215266786,
+    "coverage_gain": 0.0015205733627954444,
+    "nearest_known": 1.390875963665185,
+    "why": "I tried 35 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 21
+   },
+   {
+    "x": [
+     0.33147128337667653,
+     0.10633247713577819,
+     31.652361817039377,
+     0.7971649958617535
+    ],
+    "round": 1,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.030218780899196603,
+    "coverage_gain": 0.002701112130746799,
+    "nearest_known": 1.2450442044911165,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 3% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.32837905334116024,
+     0.11594117526826063,
+     37.398284381646036,
+     0.6408093116756728
+    ],
+    "round": 2,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.022282744171616103,
+    "coverage_gain": 0.0028479306232542367,
+    "nearest_known": 1.2429778200784385,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 2% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.32837905334116024,
+     0.11594117526826063,
+     37.398284381646036,
+     0.6408093116756728
+    ],
+    "round": 3,
+    "tried": 10,
+    "succeeded": 0,
+    "crack_chance": 0.019674541510220724,
+    "coverage_gain": 0.0025890986834520746,
+    "nearest_known": 1.2367038573970803,
+    "why": "I tried 10 varied attempts around here and none worked. I give the next one a 2% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.33811695376846124,
+     0.09992794290398348,
+     -36.398709090152195,
+     0.7718531643095083
+    ],
+    "round": 4,
+    "tried": 12,
+    "succeeded": 0,
+    "crack_chance": 0.012014489103246461,
+    "coverage_gain": 0.002536592609678261,
+    "nearest_known": 1.4923641126815395,
+    "why": "I tried 12 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.33811695376846124,
+     0.09992794290398348,
+     -36.398709090152195,
+     0.7718531643095083
+    ],
+    "round": 5,
+    "tried": 10,
+    "succeeded": 0,
+    "crack_chance": 0.007266075604544912,
+    "coverage_gain": 0.0028402194656639503,
+    "nearest_known": 1.6488684508309983,
+    "why": "I tried 10 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.33811695376846124,
+     0.09992794290398348,
+     -36.398709090152195,
+     0.7718531643095083
+    ],
+    "round": 6,
+    "tried": 15,
+    "succeeded": 0,
+    "crack_chance": 0.00429068155934096,
+    "coverage_gain": 0.0028903298275908193,
+    "nearest_known": 1.741711313184261,
+    "why": "I tried 15 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.33871021806056706,
+     0.07096603444378298,
+     9.09110675485892,
+     0.7429474002445167
+    ],
+    "round": 7,
+    "tried": 9,
+    "succeeded": 0,
+    "crack_chance": 0.005401453987432697,
+    "coverage_gain": 0.0028524389070374834,
+    "nearest_known": 1.2933562055452292,
+    "why": "I tried 9 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.33871021806056706,
+     0.07096603444378298,
+     9.09110675485892,
+     0.7429474002445167
+    ],
+    "round": 8,
+    "tried": 10,
+    "succeeded": 0,
+    "crack_chance": 0.003227432801978418,
+    "coverage_gain": 0.002473948252586519,
+    "nearest_known": 1.214306716626271,
+    "why": "I tried 10 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 9,
+    "tried": 27,
+    "succeeded": 0,
+    "crack_chance": 0.0023601525507951984,
+    "coverage_gain": 0.0015265995791950997,
+    "nearest_known": 1.6672183634940871,
+    "why": "I tried 27 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.2 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 22
+   },
+   {
+    "x": [
+     0.354249196973827,
+     0.04058920991767191,
+     -30.628924060792464,
+     0.8290127133136216
+    ],
+    "round": 2,
+    "tried": 6,
+    "succeeded": 0,
+    "crack_chance": 0.016001805317615053,
+    "coverage_gain": 0.0029695075494338675,
+    "nearest_known": 1.6564077058830098,
+    "why": "I tried 6 varied attempts around here and none worked. I give the next one a 2% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 3,
+    "tried": 7,
+    "succeeded": 0,
+    "crack_chance": 0.00911175301870778,
+    "coverage_gain": 0.002739906132125017,
+    "nearest_known": 1.762575564004272,
+    "why": "I tried 7 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 4,
+    "tried": 7,
+    "succeeded": 0,
+    "crack_chance": 0.0094316163711672,
+    "coverage_gain": 0.003706189078682465,
+    "nearest_known": 2.2630784576483594,
+    "why": "I tried 7 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.4 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 5,
+    "tried": 14,
+    "succeeded": 0,
+    "crack_chance": 0.0060614618121142775,
+    "coverage_gain": 0.0030277804421835145,
+    "nearest_known": 1.9112102540719553,
+    "why": "I tried 14 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 6,
+    "tried": 18,
+    "succeeded": 0,
+    "crack_chance": 0.005189779374896381,
+    "coverage_gain": 0.0032260655098076477,
+    "nearest_known": 2.0307768930028285,
+    "why": "I tried 18 varied attempts around here and none worked. I give the next one a 1% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 7,
+    "tried": 19,
+    "succeeded": 0,
+    "crack_chance": 0.003783467137912299,
+    "coverage_gain": 0.003189190414548375,
+    "nearest_known": 2.0111945068768584,
+    "why": "I tried 19 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 8,
+    "tried": 23,
+    "succeeded": 0,
+    "crack_chance": 0.003013480872232841,
+    "coverage_gain": 0.003446192432278837,
+    "nearest_known": 2.010065021990007,
+    "why": "I tried 23 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   },
+   {
+    "x": [
+     0.3534858947469299,
+     0.03698061213693278,
+     -27.59451207811637,
+     0.636888332990857
+    ],
+    "round": 9,
+    "tried": 22,
+    "succeeded": 0,
+    "crack_chance": 0.0024521670580853502,
+    "coverage_gain": 0.0032304305617937156,
+    "nearest_known": 1.9287044129080566,
+    "why": "I tried 22 varied attempts around here and none worked. I give the next one a 0% chance. A demo here should raise success across the whole space by about 0.3 points, more than anywhere else I am stuck.",
+    "given": false,
+    "seed": 24
+   }
+  ],
+  "delivered": {
+   "ask": [
+    0,
+    35
+   ],
+   "random": [
+    25,
+    40
+   ]
+  }
+ },
+ "reach": {
+  "x": [
+   0.186667,
+   0.22,
+   0.253333,
+   0.286667,
+   0.32,
+   0.353333
+  ],
+  "demonstrator": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5714285714285714,
+   0.0
+  ],
+  "start": [
+   0.0,
+   0.1111111111111111,
+   0.1560846560846561,
+   0.23280423280423282,
+   0.10476190476190475,
+   0.0
+  ],
+  "practised": [
+   0.7634920634920636,
+   0.7830687830687831,
+   0.7375661375661378,
+   0.6275132275132276,
+   0.6724867724867726,
+   0.26031746031746034
+  ],
+  "last": {
+   "mean": 0.2603174603174603,
+   "lo": 0.24232626039361643,
+   "hi": 0.27830866024130413,
+   "n": 30,
+   "each": [
+    0.3016,
+    0.1905,
+    0.2381,
+    0.3492,
+    0.3016,
+    0.2857,
+    0.3175,
+    0.254,
+    0.2857,
+    0.2381,
+    0.2857,
+    0.1905,
+    0.3492,
+    0.2063,
+    0.2222,
+    0.2222,
+    0.2063,
+    0.2222,
+    0.3175,
+    0.1905,
+    0.3016,
+    0.2698,
+    0.2222,
+    0.254,
+    0.2222,
+    0.2698,
+    0.3016,
+    0.2222,
+    0.2381,
+    0.3333
+   ]
+  }
  },
  "trust": {
   "most": {
