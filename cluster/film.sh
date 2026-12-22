@@ -13,9 +13,9 @@ if [ $1 = shots ]; then python film/shots.py $P/runs/$2 $F 2>&1 | grep -v "^WARN
 elif [ $1 = render ]; then
   export PART=$SLURM_ARRAY_TASK_ID PARTS=$SLURM_ARRAY_TASK_COUNT; mkdir -p $F/first $F/last; cp -u $F/ink/ink_0000.png $F/first/; cp -u $(ls $F/ink/ink_*.png | tail -1) $F/last/
   B="$P/bpy_env/bin/python film/studio.py --"; O=$F/f; ST=1; [ "$2" = stills ] && { O=$F/s; mkdir -p $O; ST=60; }
-  r() { $B $F/$1.npz $F/$2 $O/$1 $3 0 9999 $ST $4 $5 | grep -i "error" || true; echo "$1 $(ls $O/${1}_*.png | wc -l) $(date)"; }
+  r() { $B $F/$1.npz $F/$2 $O/${6:-$1} $3 0 9999 $ST $4 $5 | grep -i "error" || true; echo "${6:-$1} $(ls $O/${6:-$1}_*.png | wc -l) $(date)"; }
   r place first low 72 100; r aimed first low 72 100; r lapse ink top 72 100
-  for j in 0 1 2 3; do r before$j first quad 72 50; r after$j last quad 72 50; done; r after0 last hero 72 100 2>/dev/null
+  for j in 0 1 2 3; do r before$j first quad 72 50; r after$j last quad 72 50; done; r after0 last hero 72 100 hero
 else
-  module load ffmpeg/8.0.1; mkdir -p $F/clips; for s in place aimed lapse before0 before1 before2 before3 after0 after1 after2 after3; do ffmpeg -y -loglevel error -framerate 30 -i $F/f/${s}_%04d.png -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p $F/clips/$s.mp4; done; ls -la $F/clips
+  module load ffmpeg/8.0.1; mkdir -p $F/clips; for s in hero place aimed lapse before0 before1 before2 before3 after0 after1 after2 after3; do ffmpeg -y -loglevel error -framerate 30 -i $F/f/${s}_%04d.png -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p $F/clips/$s.mp4; done; ls -la $F/clips
 fi
