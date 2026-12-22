@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -J cc_pilot
 #SBATCH -p free-gpu
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:A30:1
 #SBATCH --cpus-per-task=12
 #SBATCH --mem=48G
 #SBATCH -t 01:30:00
