@@ -61,5 +61,5 @@ def end():
 hero = clip("hero"); shot(plain(hero[:190], "A robot arm that\nsets up its own practice", "Simulation", 20))
 shot(quad("before", "It learned from 50 demos in one patch of table.", "Four starts it never saw. It misses all four."))
 p = clip("place"); shot(plain(p, "So it makes its own lessons", "It plays a pickup backwards to set the brick somewhere new."))
-shot(plain(held(clip("aimed"), 236), "It remembers where it let go", "Now it knows where to aim, and the camera images become the lesson."))
+shot(plain(held(clip("aimed"), 236), "It remembers where it let go", "Now it knows where to aim, and\nthe camera images become the lesson."))
 shot(lapse()); shot(quad("after", "3,000 practice episodes later", "The same four starts. No new demos.")); shot(chart()); shot(end()); enc.stdin.close(); enc.wait(); print(out, f"{count / FPS:.0f} s")
