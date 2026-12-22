@@ -59,7 +59,7 @@ def end():
     for i in range(105):
         im = words(Image.new("RGB", (W, H), PAPER), "Curious coverage", "Rishi Madduluri, 2026. Everything here is simulation.", i / 14, y=400, x=190); d = ImageDraw.Draw(im); d.text((190, 960), "Arm model: MuJoCo Menagerie. Policy: ACT in LeRobot. Rendered in Blender. Code written with Claude.", font=F(26), fill=SOFT); yield im
 hero = clip("hero"); shot(plain(hero[:190], "A robot arm that\nsets up its own practice", "Simulation", 20))
-shot(quad("before", "It learned from 50 demos in one patch of table.", "Four starts outside that patch. It misses all four."))
+shot(quad("before", "It learned from 50 demos in one patch of table.", "Four starts it never saw. It misses all four."))
 p = clip("place"); shot(plain(p, "So it makes its own lessons", "It plays a pickup backwards to set the brick somewhere new."))
 shot(plain(held(clip("aimed"), 236), "It remembers where it let go", "Now it knows where to aim, and the camera images become the lesson."))
 shot(lapse()); shot(quad("after", "3,000 practice episodes later", "The same four starts. No new demos.")); shot(chart()); shot(end()); enc.stdin.close(); enc.wait(); print(out, f"{count / FPS:.0f} s")
