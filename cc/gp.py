@@ -59,11 +59,11 @@ class Map:
         """Calibrated probability and the epistemic part of the uncertainty (bits the robot could still learn about x)."""
         mu, sd = self.latent(X, C, r); p = sig(mu / np.sqrt(1 + np.pi * sd ** 2 / 8)); z, w = np.polynomial.hermite_e.hermegauss(15); w = w / w.sum(); q = np.clip(sig(mu[:, None] + sd[:, None] * z), 1e-9, 1 - 1e-9); h = lambda t: -(t * np.log2(t) + (1 - t) * np.log2(1 - t)); return p, h(np.clip(p, 1e-9, 1 - 1e-9)) - h(q) @ w   # noqa: E731
 
-def expected_gain(can, crack, cand, ref, C, r, n, tries=4, kappa=.7, explore=True):
+def expected_gain(can, crack, cand, ref, C, r, n, tries=4, kappa=.7, explore=True, aimed=False):
     """Greedy batch of practice starts by value(c) = P(practice succeeds at c) * (coverage the whole task space would gain if it did).
     Already-good places gain nothing, hopeless ones have no chance of success. The success chance is optimistic by kappa sd, so ignorance is worth exploring."""
     L = can.L; d = near(ref, C, L); D = cdist(emb(ref, L), emb(cand, L)); mu, sd = can.latent(ref, C, r); slope = abs(can.B0[1]) if can.post is None else max(.15, -(can.B0[1] + can.SB[1] ** 2 * can.post["P"][:, 1] @ can.post["a"]))
-    sc = 1 / np.sqrt(1 + np.pi * sd ** 2 / 8); a, b = can.latent(cand, C, r); q, u = crack.latent(cand, C, r); k = kappa if explore else 0; pf = sig(a + k * b); pq = sig(q + k * u); win = pf + (1 - pf) * (1 - (1 - pq) ** (tries - 1)); base = sig(mu * sc); pick, val = [], []; d0 = d.copy()
+    sc = 1 / np.sqrt(1 + np.pi * sd ** 2 / 8); a, b = can.latent(cand, C, r); q, u = crack.latent(cand, C, r); k = kappa if explore else 0; pf = sig(a + k * b); pq = sig(q + k * u); win = pq if aimed else pf + (1 - pf) * (1 - (1 - pq) ** (tries - 1)); base = sig(mu * sc); pick, val = [], []; d0 = d.copy()
     for _ in range(n):
         now = sig((mu + slope * (np.minimum(d0, 8) - np.minimum(d, 8))) * sc); new = sig((mu[:, None] + slope * (np.minimum(d0, 8)[:, None] - np.minimum(np.minimum(d[:, None], D), 8))) * sc[:, None]); G = win * (new - now[:, None]).mean(0); G[pick] = -1; c = int(np.argmax(G)); pick.append(c); val.append(float(G[c]))
         d = np.minimum(d, win[c] * np.minimum(d, D[:, c]) + (1 - win[c]) * d)
