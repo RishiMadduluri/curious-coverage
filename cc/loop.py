@@ -17,6 +17,7 @@ def practice(pool, pi, queue, budget, tries, rng, wins, seed):
     """Spend exactly `budget` episodes. Each start gets the policy's own plan first, then up to tries-1 varied attempts until one works."""
     q = list(queue); live, log = [], []
     while len(log) < budget:
+        assert q or live, "practice queue ran dry"
         while q and len(live) < min(40, budget - len(log)): live.append(dict(x=q.pop(0), k=0))
         B = live[: budget - len(log)]; V = np.array([np.zeros(3) if s["k"] == 0 else vary(rng, s["x"], wins) for s in B]); R = pool.rollout(pi, np.array([s["x"] for s in B]), V, [seed * 100000 + len(log) + i for i in range(len(B))])
         for s, v, o in zip(B, V, R): log.append(dict(x=s["x"], var=v, k=s["k"], ok=o["ok"], lifted=o["lifted"], seed=o["seed"], actions=o["actions"])); s["k"] += 1; s["done"] = o["ok"] or s["k"] >= tries
@@ -54,7 +55,7 @@ def main(a=None):
     for r in range(a.rounds):
         X, R, Y, K = (np.array([h[k] for h in H]) for k in ("x", "round", "ok", "k")) if H else (np.empty((0, 4)), np.empty(0), np.empty(0), np.empty(0))
         can = gp.Map().fit(X[K == 0], R[K == 0], Y[K == 0], C); crack = gp.Map(b0=[-1., -.6]).fit(X[K > 0], R[K > 0], Y[K > 0], C); cand = sp.sample(rng, 1200)
-        if a.arm == "curious": i, val, info = gp.expected_gain(can, crack, cand, ref, C[r], r, min(200, a.episodes), a.tries); queue = cand[i]
+        if a.arm == "curious": i, val, info = gp.expected_gain(can, crack, cand, ref, C[r], r, a.episodes, a.tries); queue = cand[i]
         elif a.arm == "uniform": queue = sweep[: a.episodes]; val = []
         elif a.arm == "random": queue = cand[: a.episodes]; val = []
         else: P, U = can.predict(cand, C[r], r); s = U if a.arm == "uncertain" else -P; queue = cand[np.argsort(-(s + 1e-3 * rng.random(len(s))))[: 3 * a.episodes]]; queue = queue[rng.permutation(len(queue))][: a.episodes]; val = []
