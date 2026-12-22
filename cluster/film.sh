@@ -19,5 +19,5 @@ elif [ $1 = render ]; then
   r place lesson low 72 100; r aimed lesson low 72 100; r lapse ink top 72 100
   for j in 0 1 2 3; do r before$j - quad 72 50; r after$j last quad 72 50; done; r after0 last hero 72 100 hero
 else
-  module load ffmpeg/8.0.1; mkdir -p $F/clips; for s in hero place aimed lapse before0 before1 before2 before3 after0 after1 after2 after3; do ffmpeg -y -loglevel error -framerate 30 -i $F/f/${s}_%04d.png -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p $F/clips/$s.mp4; done; ls -la $F/clips
+  python film/encode.py $F/f $F/clips; ls -la $F/clips
 fi
