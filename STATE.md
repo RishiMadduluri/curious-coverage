@@ -13,3 +13,9 @@
 3. Film: textures + export + studio on HPC3, bring only the final video back through git. Show placing backwards, then the aimed pickup, with the map filling in.
 4. Page (site/build.py, template ready), README, read arXiv 2607.13455, 2303.01488, 2603.11811, 2612.08215 before claiming novelty.
 Rules: no file copies through the HPC3 login node, no Duo prompts, nothing public, commits as Rishi only, Mac load light.
+
+**Update 3:00 AM ET.**
+- First comparison complete, 6 seeds each (runs/first locally, `results` branch): curious minus uniform area -0.014 [-0.063, +0.035], final +0.010 [-0.053, +0.074]; curious minus random area +0.011 [-0.024, +0.047]. A tie. Ends: curious .311, uniform .301, random .267. Demonstrator 288/378 = .76.
+- Ceiling: 100 demonstrator lessons -> exam .474 after 1000 steps, .460 after 3000, .534 after 6000. Lessons were the bottleneck, and more training steps may help too.
+- `scripts/analyze.py runs/first` runs slowly on the Mac (log: runs/first.log); if unfinished, run it in an HPC3 job.
+- Test renders are good (1080p, 96 samples, about 10 s a frame on an A30). Use ffmpeg/8.0.1 on HPC3: ffmpeg/6.1 corrupts the colours. The hero shot crops the top of the arm; pull the camera back.
