@@ -19,3 +19,9 @@ Rules: no file copies through the HPC3 login node, no Duo prompts, nothing publi
 - Ceiling: 100 demonstrator lessons -> exam .474 after 1000 steps, .460 after 3000, .534 after 6000. Lessons were the bottleneck, and more training steps may help too.
 - `scripts/analyze.py runs/first` runs slowly on the Mac (log: runs/first.log); if unfinished, run it in an HPC3 job.
 - Test renders are good (1080p, 96 samples, about 10 s a frame on an A30). Use ffmpeg/8.0.1 on HPC3: ffmpeg/6.1 corrupts the colours. The hero shot crops the top of the arm; pull the camera back.
+
+**Update 3:15 AM ET.**
+- Pilots (seed 99, self-placed): exam .10 -> .33 after one round (300 episodes), .455 curious / .474 uniform after four. Placing works 143/200, aimed pickup 115/143. The method is a big gain over blind practice; curious is NOT ahead of uniform in the pilots.
+- Ceiling: 1000 lessons -> .52 / .65 / .70 after 1000 / 3000 / 6000 steps.
+- First comparison calibration: our map Brier .126, plain GP .132, always-average .167 (162 maps). results/summary.json holds the first comparison.
+- `cc_pilot4` (code_v3, tuning seeds 97-99): uniform, curious kappa 0, gap (sample in proportion to "fails now x lesson works"), curious. If one rule clearly beats uniform here, pre-register it and test on NEW seeds (30-39); never swap it into the running comparison (seeds 20-29).
