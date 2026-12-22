@@ -16,7 +16,7 @@ for i, (nm, mt) in enumerate(zip(D["names"], D["mats"])):
     me.materials.append(M["red" if mt == "red" else "green" if mt == "green" else "servo" if "sts3215" in str(nm) else "body"]); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_auto_smooth(angle=math.radians(30)); o.select_set(False)
     if "sts" not in str(nm): b = o.modifiers.new("b", "BEVEL"); b.width = .0004; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = math.radians(50)
     objs.append(o)
-n = len(D["pos"]); T = lambda t: min(t, n - 1); frames = range(lo, hi + 1, step)                                                                      # noqa: E731
+n = len(D["pos"]); T = lambda t: min(t, n - 1); hi = min(hi, n - 1); I, N = int(os.environ.get("PART", 0)), int(os.environ.get("PARTS", 1)); frames = range(lo + I * step, hi + 1, step * N)                                                                      # noqa: E731
 tb = float(D["table"]); L, H = D["lo"], D["hi"]
 bpy.ops.mesh.primitive_plane_add(size=1, location=(.2, 0, tb)); t0 = bpy.context.object; t0.scale = (60, 60, 1); t0.data.materials.append(M["table"])
 if ink:
@@ -38,7 +38,8 @@ for t in frames:
             if im.image: bpy.data.images.remove(im.image)
             im.image = bpy.data.images.load(os.path.abspath(k)); last = k
     u = (t - lo) / max(1, hi - lo)
-    if shot == "hero": th = math.radians(28 + 14 * u); r = .80; aim((.20 + r * math.cos(th), -.02 + r * math.sin(th), .46 - .03 * u), (.19, -.045, .035), 40, 9.)
+    if shot == "hero": th = math.radians(28 + 14 * u); r = .98; aim((.17 + r * math.cos(th), -.03 + r * math.sin(th), .56 - .03 * u), (.155, -.03, .085), 40, 9.)
     elif shot == "top": aim((.36, -.045, 1.05 - .06 * u), (.262, -.045, 0), 50, 16.)
-    elif shot == "low": th = math.radians(-20 + 16 * u); aim((.24 + .52 * math.cos(th), -.05 + .52 * math.sin(th), .15), (.22, -.05, .06), 42, 4.)
+    elif shot == "low": th = math.radians(-20 + 16 * u); aim((.20 + .74 * math.cos(th), -.05 + .74 * math.sin(th), .24), (.17, -.045, .09), 40, 5.6)
+    elif shot == "quad": aim((.17 + .92 * math.cos(math.radians(24)), -.03 + .92 * math.sin(math.radians(24)), .62), (.175, -.03, .06), 40, 11.)
     S.render.filepath = f; bpy.ops.render.render(write_still=True)

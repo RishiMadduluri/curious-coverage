@@ -112,16 +112,22 @@ def _aim(g, x, seed, rank=0):
         ok += 1
     return None
 
-def _place(job):
-    """Put the brick at x by running a pickup backwards, then remember where the gripper let go. Physics decides where the brick really ends up.
-    Starts from an easy spot (a demo's), where a person drops the brick with a few mm / degrees of error the robot is not told about. Returns the true resting pose, or None."""
-    x, seed = job; import generate as g; from . import space as sp; e = W["env"]; rng = np.random.default_rng([seed, 5]); a = _aim(g, x, seed)
+def _placing(g, x, seed):
+    """The commands that carry the brick from an easy spot to x: a demo's pickup, then this spot's pickup run backwards. Returns the brick's real start, the commands, and the step it should be in the air."""
+    rng = np.random.default_rng([seed, 5]); a = _aim(g, x, seed)
     if a is None: return None
     A, gr, _ = a; k = g.SRC[int(rng.integers(len(g.SRC)))]; P = g.E[k][0]; g0 = g.GR[k]; home = np.r_[g.B[k, 1:3] + rng.normal(0, .003, 2), g.B[k, 3] + rng.normal(0, 3)]
     up = 32; back = max(0, gr - 45); line = lambda p, q, n: p + (q - p) * smooth(np.arange(1, n + 1) / n)[:, None]                                        # noqa: E731
     pick = P[: g0 + up]; rev = A[back: gr + up][::-1].copy(); q = np.concatenate([pick, line(pick[-1], np.r_[rev[0][:5], pick[-1][5]], 45), rev]); q[len(pick) + 45:, 5] = np.where(np.arange(len(rev)) < up - 4, pick[-1][5], rev[:, 5]); q = np.concatenate([q, line(q[-1], A[0], 30)])
-    e.light = x[3]; e.rng = np.random.default_rng([seed, 1]); e.reset(home); held = False
-    for i, c in enumerate(q): e.step(c.astype(np.float32)); held |= i == len(pick) + 20 and e.d.body("brick").xpos[2] - e.zb > .015
+    return home, q, len(pick) + 20
+
+def _place(job):
+    """Put the brick at x by running a pickup backwards, then remember where the gripper let go. Physics decides where the brick really ends up.
+    Starts from an easy spot (a demo's), where a person drops the brick with a few mm / degrees of error the robot is not told about. Returns the true resting pose, or None."""
+    x, seed = job; import generate as g; from . import space as sp; e = W["env"]; b = _placing(g, x, seed)
+    if b is None: return None
+    home, q, air = b; e.light = x[3]; e.rng = np.random.default_rng([seed, 1]); e.reset(home); held = False
+    for i, c in enumerate(q): e.step(c.astype(np.float32)); held |= i == air and e.d.body("brick").xpos[2] - e.zb > .015
     R = e.d.body("brick").xmat.reshape(3, 3); p = e.d.body("brick").xpos; flat = np.abs(R[2]).max(); yaw = (np.degrees(np.arctan2(R[1, 0], R[0, 0])) + 45) % 90 - 45; y = np.array([p[0], p[1], yaw, x[3]])
     return y if held and flat > .995 and abs(p[2] - e.zb) < .004 and released(e) and sp.valid(y[None])[0] else None
 

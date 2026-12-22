@@ -13,15 +13,17 @@ def field(run, hist, upto, r, L=None):
     """Predicted success and epistemic uncertainty on the table after the first `upto` practice episodes."""
     X, R, Y, K, C = hist; k = (np.arange(len(X)) < upto) & (K == 0); m = gp.Map(); m.h = np.array(run["maps"][min(r, len(run["maps"]) - 1)]["h"]); m.fit(X[k], R[k], Y[k], C, tune=False); x, y, G = L or lattice(); now = np.arange(len(X)) < upto; c = np.r_[C[0], X[now & (Y == 1)]]
     P = [m.predict(g, c, r) for g in G]; p, u = (np.mean([q[i] for q in P], 0).reshape(len(x), len(y)) for i in (0, 1)); ok = sp.valid(G[0]).reshape(p.shape); return p, u, ok
-def paint(p, u, ok, px=900):
+def paint(p, u, ok, px=900, won=()):
     """BGRA image of the practice area. Rows run along +x (away from the arm), columns along +y."""
     up = lambda a: cv2.resize(a.astype(np.float32), (int(px * 1.2), px), interpolation=cv2.INTER_CUBIC); P, U, O = np.clip(up(p), 0, 1), np.clip(up(u), 0, 1), None   # noqa: E731
-    gx, gy = np.meshgrid(np.linspace(sp.LO[0], sp.HI[0], P.shape[0]), np.linspace(sp.LO[1], sp.HI[1], P.shape[1]), indexing='ij'); O = sp.valid(np.c_[gx.ravel(), gy.ravel()]).reshape(P.shape)
-    paper, ink = np.array([.93, .93, .92]), np.array([.02, .10, .72]); a = np.clip((P - .08) / .82, 0, 1)[..., None]; col = paper * (1 - a) + ink * a + .10 * np.sin(np.pi * a) * np.array([.1, .7, 1.])
+    h0, w0 = P.shape; gx, gy = np.meshgrid(np.linspace(sp.LO[0], sp.HI[0], P.shape[0]), np.linspace(sp.LO[1], sp.HI[1], P.shape[1]), indexing='ij'); O = sp.valid(np.c_[gx.ravel(), gy.ravel()]).reshape(P.shape)
+    paper, ink = np.array([.93, .93, .92]), np.array([.02, .10, .72]); a = np.clip((P - .06) / .68, 0, 1)[..., None]; col = paper * (1 - a) + ink * a + .10 * np.sin(np.pi * a) * np.array([.1, .7, 1.])
     q = np.abs(P * 5 - np.round(P * 5)) < .035; col[q & (P > .1)] *= .82; g = 30; yy, xx = np.mgrid[:P.shape[0], :P.shape[1]]; rad = 2. + 7. * np.clip(U / .25, 0, 1); dot = np.hypot(xx % g - g / 2, yy % g - g / 2) < rad; col = np.where((dot & (P < .55))[..., None], col * .55 + .10, col)
+    for x, y in won: r, c = int((x - sp.LO[0]) / (sp.HI[0] - sp.LO[0]) * h0), int((y - sp.LO[1]) / (sp.HI[1] - sp.LO[1]) * w0); col = cv2.circle(col.astype(np.float32).copy(), (c, r), 7, (.95, .95, .93), -1, cv2.LINE_AA); col = cv2.circle(col, (c, r), 5, (.02, .42, .20), -1, cv2.LINE_AA)
     A = O.astype(np.float32); A = cv2.GaussianBlur(A, (0, 0), 3); h, w = A.shape; edge = np.minimum.reduce([yy, xx, h - 1 - yy, w - 1 - xx]) / 14.; A *= np.clip(edge, 0, 1); return (np.clip(np.dstack([col[..., ::-1], A]), 0, 1) * 255).astype(np.uint8)
 if __name__ == "__main__":
     run = json.load(open(sys.argv[1])); out = sys.argv[2]; fpr = int(sys.argv[3]) if len(sys.argv) > 3 else 12; os.makedirs(out, exist_ok=True); H = history(run); L = lattice(); E = run["args"]["episodes"]; n = 0
     for r in range(len(run["maps"])):
-        for j in range(fpr): p, u, ok = field(run, H, int(E * (r + (j + 1) / fpr)) if (r or j) else 0, r, L); cv2.imwrite(f"{out}/ink_{n:04d}.png", paint(p, u, ok)); n += 1
+        for j in range(fpr):
+            k = int(E * (r + (j + 1) / fpr)) if (r or j) else 0; p, u, ok = field(run, H, k, r, L); X, _, Y, K, _ = H; cv2.imwrite(f"{out}/ink_{n:04d}.png", paint(p, u, ok, won=X[:k][(Y[:k] == 1) & (K[:k] > 0)][:, :2])); n += 1
     print(n, "textures")
