@@ -1,4 +1,4 @@
-# Curious Coverage: Practice Through Exploration
+# Curious Coverage: Exploration and Practice
 
 ![A simulated robot arm misses four starts, sets up its own practice, then solves the same four](media/short.gif)
 
