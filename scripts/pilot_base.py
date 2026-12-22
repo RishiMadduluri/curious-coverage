@@ -11,4 +11,4 @@ if __name__ == "__main__":
     F = np.repeat(X, 3, 0); V = rng.normal(0, [.03, .03, 18], (len(F), 3)); t = time.time(); R2 = pool.rollout(pi, F, V, np.arange(len(F))); ok2 = np.array([r["ok"] for r in R2]).reshape(-1, 3); print("varied", ok2.mean(), "rescued", (ok2.any(1) & ~ok).sum(), "of", (~ok).sum(), f"{time.time() - t:.0f}s", flush=True)
     np.savez("runs/pilot.npz", X=X, ok=ok, ok2=ok2, V=V, ex=[a is not None for a in A])
     from cc.space import dyaw
-    for i in np.argsort(-ok): d = np.hypot(*(sp.DEMO[:, 1:3] - X[i, :2]).T).min() * 1000; print(X[i].round(3), "base", int(ok[i]), "expert", int(A[i] is not None), "varied", ok2[i].astype(int), f"{d:.0f} mm")
+    for i in np.argsort(~ok): d = np.hypot(*(sp.DEMO[:, 1:3] - X[i, :2]).T).min() * 1000; print(X[i].round(3), "base", int(ok[i]), "expert", int(A[i] is not None), "varied", ok2[i].astype(int), f"{d:.0f} mm")

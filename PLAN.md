@@ -11,3 +11,5 @@
 - **Tuning:** the learning rate is picked on uniform practice with seed 99, which is not used in the comparison.
 - **Demo requests** are a separate comparison: ask where stuck vs the same number of demos at random places. In the twin a "demo" is one of Rishi's real demos bent to the new start by inverse kinematics; it uses the true brick position, as a person's eyes would.
 - If curious does not win, that is the result we report.
+
+**Change after the engine pilot, before any comparison run (2026-12-21).** The starting policy solved 3 of 60 random starts and a varied attempt worked 1.7% of the time, so the budget is now 10 rounds x 300 episodes with up to 6 attempts per start (was 8 x 100 and 4). The stand-in demonstrator solved 45 of 60 random starts, so 100% is not reachable for a method that learns from it; its score on the exam grid is reported as a reference line.

@@ -12,4 +12,4 @@
 . /pub/$USER/curious-coverage/code/cluster/env.sh
 N=${SLURM_JOB_NAME}_s$SLURM_ARRAY_TASK_ID; [ -f $P/runs/$N/policy.pt ] && { echo "$N already finished"; exit 0; }
 echo "=== $(date) $N on $(hostname) commit $(git rev-parse --short HEAD)"
-python -m cc.loop --name $N --seed $SLURM_ARRAY_TASK_ID --out $P/runs --workers 11 "$@" 2>&1 | grep -v "^WARNING\|^INFO"
+python -m cc.loop --name $N --seed $SLURM_ARRAY_TASK_ID --out $P/runs --workers 11 "$@" 2>&1 | grep --line-buffered -v "^WARNING\|^INFO"

@@ -46,7 +46,7 @@ def request(can, crack, C, r, H, ref):
 def exam(pool, pi, G): return np.array([o["ok"] for o in pool.rollout(pi, G, seeds=10 ** 7 + np.arange(len(G)))])
 
 def main(a=None):
-    p = argparse.ArgumentParser(); p.add_argument("--arm", default="curious", choices=["curious", "uniform", "random", "uncertain", "failure"]); p.add_argument("--demos", default="none", choices=["none", "ask", "random"]); p.add_argument("--seed", type=int, default=0); p.add_argument("--rounds", type=int, default=8); p.add_argument("--episodes", type=int, default=100); p.add_argument("--tries", type=int, default=4); p.add_argument("--steps", type=int, default=400); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--workers", type=int, default=10); p.add_argument("--out", default="runs"); p.add_argument("--exam", type=int, default=0, help="0 = full grid, else every n-th cell"); p.add_argument("--name", default=""); a = p.parse_args(a)
+    p = argparse.ArgumentParser(); p.add_argument("--arm", default="curious", choices=["curious", "uniform", "random", "uncertain", "failure"]); p.add_argument("--demos", default="none", choices=["none", "ask", "random"]); p.add_argument("--seed", type=int, default=0); p.add_argument("--rounds", type=int, default=10); p.add_argument("--episodes", type=int, default=300); p.add_argument("--tries", type=int, default=6); p.add_argument("--steps", type=int, default=400); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--workers", type=int, default=10); p.add_argument("--out", default="runs"); p.add_argument("--exam", type=int, default=0, help="0 = full grid, else every n-th cell"); p.add_argument("--name", default=""); a = p.parse_args(a)
     name = a.name or f"{a.arm}{'' if a.demos == 'none' else '_' + a.demos}_s{a.seed}"; out = Path(a.out) / name; out.mkdir(parents=True, exist_ok=True); t0 = time.time(); rng = np.random.default_rng([a.seed, 77]); pool = w.Pool(a.workers); pi = Policy(); mem = Memory(); G = sp.grid()[:: a.exam or 1]
     say = lambda *x: print(f"[{name} {time.time() - t0:5.0f}s]", *x, flush=True)                                                                  # noqa: E731
     anchors = handful(pool, 10); study(pool, pi, mem, anchors, True); say(f"{len(anchors)} seed demos")
@@ -54,7 +54,7 @@ def main(a=None):
     for r in range(a.rounds):
         X, R, Y, K = (np.array([h[k] for h in H]) for k in ("x", "round", "ok", "k")) if H else (np.empty((0, 4)), np.empty(0), np.empty(0), np.empty(0))
         can = gp.Map().fit(X[K == 0], R[K == 0], Y[K == 0], C); crack = gp.Map(b0=[-1., -.6]).fit(X[K > 0], R[K > 0], Y[K > 0], C); cand = sp.sample(rng, 1200)
-        if a.arm == "curious": i, val, info = gp.expected_gain(can, crack, cand, ref, C[r], r, a.episodes); queue = cand[i]
+        if a.arm == "curious": i, val, info = gp.expected_gain(can, crack, cand, ref, C[r], r, min(200, a.episodes), a.tries); queue = cand[i]
         elif a.arm == "uniform": queue = sweep[: a.episodes]; val = []
         elif a.arm == "random": queue = cand[: a.episodes]; val = []
         else: P, U = can.predict(cand, C[r], r); s = U if a.arm == "uncertain" else -P; queue = cand[np.argsort(-(s + 1e-3 * rng.random(len(s))))[: 3 * a.episodes]]; queue = queue[rng.permutation(len(queue))][: a.episodes]; val = []
