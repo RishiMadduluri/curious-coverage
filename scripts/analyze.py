@@ -1,4 +1,4 @@
-"""All comparisons in PLAN.md from finished runs.  analyze.py <runs dir>  ->  results/summary.json"""
+"""All comparisons in PLAN.md from finished runs.  analyze.py <runs dir> <out.json>   (one comparison per directory: runs/first = blind practice, runs/second = self-placed)"""
 import sys, json, glob, os; sys.path.insert(0, ".")
 import numpy as np
 from scipy import stats
@@ -26,12 +26,12 @@ if __name__ == "__main__":
             X, rd, Y, K, C = history(r)
             for k in range(1, len(r["exam"]) - 1):
                 u = (rd < k) & (K == 0); y = np.array(r["exam"][k], float); P = {"always the average": np.full(len(y), np.clip(Y[u].mean(), .01, .99))}
-                for n, m in (("ours", gp.Map()), ("plain GP", gp.Map(plain=True))): m.fit(X[u], rd[u], Y[u], C[: k + 1]); P[n] = np.clip(m.predict(G, C[k], k)[0], 1e-6, 1 - 1e-6)
+                P["ours"] = np.clip(r["maps"][k]["exam_p"], 1e-6, 1 - 1e-6); m = gp.Map(plain=True).fit(X[u], rd[u], Y[u], C[: k + 1]); P["plain GP"] = np.clip(m.predict(G, C[k], k)[0], 1e-6, 1 - 1e-6)      # ours: as the robot predicted at the time
                 for n, p in P.items(): B[n].append(((p - y) ** 2).mean()); LL[n].append(-(y * np.log(p) + (1 - y) * np.log(1 - p)).mean())
                 bins.append(np.c_[P["ours"], y])
     out["calibration"] = {n: dict(brier=float(np.mean(B[n])), logloss=float(np.mean(LL[n])), maps=len(B[n])) for n in B if B[n]}
     if bins: Z = np.concatenate(bins); q = np.clip((Z[:, 0] * 10).astype(int), 0, 9); out["reliability"] = [[float(Z[q == i, 0].mean()), float(Z[q == i, 1].mean()), int((q == i).sum())] for i in range(10) if (q == i).sum() > 30]
-    out["requests"] = [dict(q, seed=s) for s, r in R.get("curious+ask", {}).items() for q in r["requests"]]; os.makedirs("results", exist_ok=True); json.dump(out, open("results/summary.json", "w"), indent=1)
+    out["requests"] = [dict(q, seed=s) for s, r in R.get("curious+ask", {}).items() for q in r["requests"]]; json.dump(out, open(sys.argv[2], "w"), indent=1)
     for a, v in out["arms"].items(): print(f"{a:16s} n={v['final']['n']} final {v['final']['mean']:.3f} [{v['final']['lo']:.3f}, {v['final']['hi']:.3f}]  area {v['auc']['mean']:.3f}  far {v['far']['mean']:.3f}  kept {v['kept']['mean']:.0f}  curve", [round(c["mean"], 2) for c in v["curve"]])
     for k, v in out["paired"].items(): print(f"{k}: " + "; ".join(f"{m} {d['mean']:+.3f} [{d['lo']:+.3f}, {d['hi']:+.3f}] p={d['p']:.3f}" for m, d in v.items()))
     print(out["calibration"])

@@ -1,0 +1,29 @@
+"""Follow-ups in PLAN.md: matched control, longer budget, demo requests, and whether the map's confidence means anything.  followups.py <results branch dir> -> results/followups.json"""
+import sys, json, glob; sys.path[:0] = [".", "scripts"]
+import numpy as np
+from scipy import stats
+from analyze import ci, auc
+d = sys.argv[1]; out = dict(where="SIMULATION")
+def runs(name): return {r["seed"]: r for r in (json.load(open(f)) for f in sorted(glob.glob(f"{d}/{name}_s*/run.json"))) if len(r["exam"]) == r["args"]["rounds"] + 1}
+curve = lambda r: np.array(r["exam"], float).mean(1)                                                 # noqa: E731
+def arm(R): E = [curve(r) for r in R.values()]; return dict(episodes=next(iter(R.values()))["episodes"], curve=[ci(v) for v in np.array(E).T], final=ci([e[-1] for e in E]), auc=ci([auc(e) for e in E]), seeds=sorted(R)) if E else None
+def pair(A, B):
+    s = sorted(set(A) & set(B))
+    if len(s) < 2: return None
+    v = {"final": [curve(A[k])[-1] - curve(B[k])[-1] for k in s], "auc": [auc(curve(A[k])) - auc(curve(B[k])) for k in s]}; return {m: dict(ci(x), p=float(stats.ttest_1samp(x, 0).pvalue)) for m, x in v.items()}
+P = {a: runs(f"placed_{a}") for a in ("curious", "uniform", "random")}; blind = runs("blind1200"); LU, LC = runs("plong_uniform"), runs("plong_curious"); ask, rd = runs("placed_ask"), runs("placed_rdemo")
+out["control"] = dict(blind=arm(blind), diff=pair(P["uniform"], blind)); out["long"] = dict(uniform=arm(LU), curious=arm(LC), diff=pair(LC, LU))
+out["ask"] = dict(ask=arm(ask), random=arm(rd), diff=pair(ask, rd), none=pair(ask, P["curious"]), requests=[dict(q, seed=s) for s, r in ask.items() for q in r["requests"]])
+q = []                                                                                               # exploratory: exam success in the quarter of cells the map trusts most / least, last map of each run (it predicts the policy going into round 10)
+for a in P:
+    for r in P[a].values(): p, y = np.array(r["maps"][-1]["exam_p"]), np.array(r["exam"][-2], float); o = np.argsort(-p); n = len(o) // 4; q.append([y[o[:n]].mean(), y.mean(), y[o[-n:]].mean()])
+out["trust"] = {k: ci(v) for k, v in zip(("most", "all", "least"), np.array(q).T)}
+B = {"ours": [], "latest tests' average": []}                                                        # a fairer simple rival than the all-time average: only the newest round's probes
+for a in P:
+    for r in P[a].values():
+        for k in range(1, len(r["exam"]) - 1): y = np.array(r["exam"][k], float); B["ours"].append(((np.array(r["maps"][k]["exam_p"]) - y) ** 2).mean()); B["latest tests' average"].append(((np.mean([h["ok"] for h in r["log"] if h["round"] == k - 1 and h["k"] == 0]) - y) ** 2).mean())
+out["brier"] = {k: float(np.mean(v)) for k, v in B.items()}; print(out["brier"])
+L = [h for a in P for r in P[a].values() for h in r["log"] if h["k"]]; out["lessons"] = dict(tried=len(L), placed=sum(h["placed"] for h in L), worked=sum(h["ok"] for h in L))
+json.dump(out, open("results/followups.json", "w"), indent=1)
+for k in ("control", "long", "ask"): print(k, {n: (f"{v['final']['mean']:.3f} [{v['final']['lo']:.3f},{v['final']['hi']:.3f}] n={v['final']['n']}" if v and "final" in v else v if n != "requests" else len(v)) for n, v in out[k].items()})
+print({k: round(v["mean"], 3) for k, v in out["trust"].items()}, out["lessons"])
