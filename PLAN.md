@@ -13,3 +13,8 @@
 - If curious does not win, that is the result we report.
 
 **Change after the engine pilot, before any comparison run (2026-12-21).** The starting policy solved 3 of 60 random starts and a varied attempt worked 1.7% of the time, so the budget is now 10 rounds x 300 episodes with up to 6 attempts per start (was 8 x 100 and 4). The stand-in demonstrator solved 45 of 60 random starts, so 100% is not reachable for a method that learns from it; its score on the exam grid is reported as a reference line.
+
+**Follow-up, written 2026-12-22 after an interim look at the main comparison (seeds 0, 1, 2, 4), before any follow-up run.** The interim look showed no clear difference on the primary outcome (curious minus uniform -0.4 points, 95% interval -3.1 to +2.3), but curious was still climbing at the end while uniform was flattening, and it did better on the far side of the table (y >= 0.05 m). Those two observations came from looking at the data, so they are tested on new seeds:
+- **Runs:** curious and uniform, seeds 10-15, 20 rounds x 300 episodes, everything else unchanged. (The code gains resume-after-preemption and a faster solver; the map's predictions agree with the old code to 4e-6.)
+- **Primary:** final exam success after 6,000 episodes, curious minus uniform, paired by seed, 95% t interval. **Secondary:** area under the curve; final success on exam cells with y >= 0.05.
+- The main comparison above keeps its own primary outcome and is reported whatever this shows.

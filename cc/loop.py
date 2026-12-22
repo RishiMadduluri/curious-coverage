@@ -1,5 +1,5 @@
 """One practice run: map -> choose starts -> try varied actions -> keep what worked -> fine-tune -> repeat. `python -m cc.loop --arm curious --seed 0`"""
-import argparse, json, time
+import argparse, json, os, pickle, time
 from pathlib import Path
 import numpy as np
 from . import ROOT, gp, space as sp, world as w
@@ -47,12 +47,18 @@ def request(can, crack, C, r, H, ref):
 def exam(pool, pi, G): return np.array([o["ok"] for o in pool.rollout(pi, G, seeds=10 ** 7 + np.arange(len(G)))])
 
 def main(a=None):
-    p = argparse.ArgumentParser(); p.add_argument("--arm", default="curious", choices=["curious", "uniform", "random", "uncertain", "failure"]); p.add_argument("--demos", default="none", choices=["none", "ask", "random"]); p.add_argument("--seed", type=int, default=0); p.add_argument("--rounds", type=int, default=10); p.add_argument("--episodes", type=int, default=300); p.add_argument("--tries", type=int, default=6); p.add_argument("--steps", type=int, default=400); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--workers", type=int, default=10); p.add_argument("--out", default="runs"); p.add_argument("--exam", type=int, default=0, help="0 = full grid, else every n-th cell"); p.add_argument("--name", default=""); a = p.parse_args(a)
-    name = a.name or f"{a.arm}{'' if a.demos == 'none' else '_' + a.demos}_s{a.seed}"; out = Path(a.out) / name; out.mkdir(parents=True, exist_ok=True); t0 = time.time(); rng = np.random.default_rng([a.seed, 77]); pool = w.Pool(a.workers); pi = Policy(); mem = Memory(); G = sp.grid()[:: a.exam or 1]
+    p = argparse.ArgumentParser(); p.add_argument("--arm", default="curious", choices=["curious", "uniform", "random", "uncertain", "failure"]); p.add_argument("--demos", default="none", choices=["none", "ask", "random"]); p.add_argument("--seed", type=int, default=0); p.add_argument("--rounds", type=int, default=10); p.add_argument("--episodes", type=int, default=300); p.add_argument("--tries", type=int, default=6); p.add_argument("--steps", type=int, default=400); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--workers", type=int, default=10); p.add_argument("--out", default="runs"); p.add_argument("--exam", type=int, default=0, help="0 = full grid, else every n-th cell"); p.add_argument("--name", default=""); p.add_argument("--resume", action="store_true"); a = p.parse_args(a)
+    name = a.name or f"{a.arm}{'' if a.demos == 'none' else '_' + a.demos}_s{a.seed}"; out = Path(a.out) / name; out.mkdir(parents=True, exist_ok=True); t0 = time.time(); rng = np.random.default_rng([a.seed, 77]); os.environ["OMP_NUM_THREADS"] = "1"; pool = w.Pool(a.workers); pi = Policy(); mem = Memory(); G = sp.grid()[:: a.exam or 1]
     say = lambda *x: print(f"[{name} {time.time() - t0:5.0f}s]", *x, flush=True)                                                                  # noqa: E731
     anchors = handful(pool, 10); study(pool, pi, mem, anchors, True); say(f"{len(anchors)} seed demos")
-    C = [np.c_[sp.DEMO[:, 1:4], np.ones(len(sp.DEMO))]]; H, wins, reqs, ex, loss, maps = [], [], [], [exam(pool, pi, G)], [], []; say(f"exam 0: {ex[0].mean():.3f} of {len(G)}"); sweep = sp.sobol(a.seed, 3000); ref = sp.sample(np.random.default_rng(5), 700)
-    for r in range(a.rounds):
+    C = [np.c_[sp.DEMO[:, 1:4], np.ones(len(sp.DEMO))]]; H, wins, reqs, ex, loss, maps = [], [], [], [exam(pool, pi, G)], [], []; say(f"exam 0: {ex[0].mean():.3f} of {len(G)}"); sweep = sp.sobol(a.seed, 3000); ref = sp.sample(np.random.default_rng(5), 700); r0 = 0; ck = out / "state.pkl"
+    if a.resume and ck.exists():                                                                       # a preempted run carries on from its last finished round
+        s = pickle.load(open(ck, "rb")); C, H, wins, reqs, ex, loss, maps, sweep, r0, extra = (s[k] for k in ("C", "H", "wins", "reqs", "ex", "loss", "maps", "sweep", "round", "extra")); rng.bit_generator.state = s["rng"]; pi.m.load_state_dict(s["policy"], strict=False)
+        for k in range(r0):
+            study(pool, pi, mem, [(e["x"], e["seed"], e["actions"]) for e in H if e["round"] == k and e["ok"]]); study(pool, pi, mem, [q[1:] for q in extra if q[0] == k])
+        say(f"resumed after round {r0}, {mem.n} episodes in memory")
+    else: extra = []
+    for r in range(r0, a.rounds):
         X, R, Y, K = (np.array([h[k] for h in H]) for k in ("x", "round", "ok", "k")) if H else (np.empty((0, 4)), np.empty(0), np.empty(0), np.empty(0))
         can = gp.Map().fit(X[K == 0], R[K == 0], Y[K == 0], C); crack = gp.Map(b0=[-1., -.6]).fit(X[K > 0], R[K > 0], Y[K > 0], C); cand = sp.sample(rng, 1200)
         if a.arm == "curious": i, val, info = gp.expected_gain(can, crack, cand, ref, C[r], r, a.episodes, a.tries); queue = cand[i]
@@ -67,10 +73,11 @@ def main(a=None):
             X, R, Y, K = (np.array([h[k] for h in H]) for k in ("x", "round", "ok", "k")); can.fit(X[K == 0], R[K == 0], Y[K == 0], C); crack.fit(X[K > 0], R[K > 0], Y[K > 0], C); q = request(can, crack, C[r], r, H, ref) if a.demos == "ask" else ((x := sp.sample(rng, 1)[0]), dict(x=x.tolist(), round=r, why="random"))
             if q:
                 A = pool.map(w._expert, [(q[0], 9000 + r)])[0]; q[1]["given"] = A is not None; reqs.append(q[1]); say("demo request:", q[1]["why"], q[0].round(3).tolist(), "given" if A is not None else "the stand-in could not do it")
-                if A is not None: study(pool, pi, mem, [(q[0], 9000 + r, A)]); new.append(q[0])
+                if A is not None: study(pool, pi, mem, [(q[0], 9000 + r, A)]); new.append(q[0]); extra.append((r, q[0], 9000 + r, A))
         C.append(np.r_[C[-1], np.array(new).reshape(-1, 4)]); loss.append(finetune(pi, mem, a.steps, a.lr, rng) if mem.n > len(anchors) else []); ex.append(exam(pool, pi, G)); f = [e["ok"] for e in log if e["k"] == 0]; v = [e["ok"] for e in log if e["k"]]
         say(f"round {r + 1}: own plan {np.mean(f):.2f} ({len(f)}), varied {np.mean(v) if v else 0:.2f} ({len(v)}), kept {len(new)}, loss {loss[-1][0] if loss[-1] else 0:.3f}->{loss[-1][-1] if loss[-1] else 0:.3f}, exam {ex[-1].mean():.3f}")
         json.dump(dict(where="SIMULATION", arm=a.arm, demos=a.demos, seed=a.seed, args=vars(a), episodes=[k * a.episodes for k in range(r + 2)], exam=[e.astype(int).tolist() for e in ex], grid=G.tolist(), requests=reqs, maps=maps, loss=loss, log=[dict(x=np.round(h["x"], 4).tolist(), var=np.round(h["var"], 4).tolist(), k=h["k"], ok=int(h["ok"]), lifted=int(h["lifted"]), round=h["round"], seed=int(h["seed"])) for h in H]), open(out / "run.json", "w"))
+        if a.resume: pickle.dump(dict(C=C, H=H, wins=wins, reqs=reqs, ex=ex, loss=loss, maps=maps, sweep=sweep, round=r + 1, extra=extra, rng=rng.bit_generator.state, policy=pi.trainable()), open(out / "state.tmp", "wb")); os.replace(out / "state.tmp", ck)
     np.savez_compressed(out / "actions.npz", actions=np.array([h["actions"] for h in H], np.float32)); import torch; torch.save(pi.trainable(), out / "policy.pt"); say("done")
 
 if __name__ == "__main__": main()

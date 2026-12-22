@@ -7,10 +7,12 @@ g       a GP over position, rotation (period 90 deg, the brick's symmetry), log-
 The distance term is what lets the map predict how practice at one place changes success everywhere else. `plain=True` drops it and the round term.
 """
 import numpy as np
+from scipy.linalg import solve_triangular
 from scipy.optimize import minimize
 from scipy.spatial.distance import cdist
 
 sig = lambda f: 1 / (1 + np.exp(-np.clip(f, -30, 30)))                                       # noqa: E731
+tri = lambda B, x, t=0: solve_triangular(B, x, lower=True, trans=t, check_finite=False)          # noqa: E731
 def emb(X, L):
     """Scaled coordinates; rotation becomes a circle, so -45 and 45 degrees are the same place."""
     a = np.deg2rad(X[:, 2]) * 4; r = 90 / (2 * np.pi)
@@ -32,7 +34,7 @@ class Map:
     def _laplace(self, h):
         P = self._phi(self._dist(h)); K = self._k(self.X, self.r, self.X, self.r, h) + (P * self.SB ** 2) @ P.T + 1e-6 * np.eye(len(P)); m = P @ self.B0; f = m.copy(); y = self.y; old = -np.inf
         for _ in range(40):
-            p = sig(f); w = p * (1 - p) + 1e-9; s = np.sqrt(w); B = np.linalg.cholesky(np.eye(len(f)) + s[:, None] * K * s[None]); b = w * (f - m) + y - p; a = b - s * np.linalg.solve(B.T, np.linalg.solve(B, s * (K @ b))); f = m + K @ a
+            p = sig(f); w = p * (1 - p) + 1e-9; s = np.sqrt(w); B = np.linalg.cholesky(np.eye(len(f)) + s[:, None] * K * s[None]); b = w * (f - m) + y - p; a = b - s * tri(B, tri(B, s * (K @ b)), 1); f = m + K @ a
             q = -.5 * a @ (f - m) + (y * f - np.logaddexp(0, f)).sum() - np.log(np.diag(B)).sum()
             if abs(q - old) < 1e-6: break
             old = q
@@ -52,7 +54,7 @@ class Map:
         if self.post is None: return m, np.sqrt(v)
         o = self.post; Kx = self._k(X, np.full(len(X), float(r)), self.X, self.r, self.h) + (P * self.SB ** 2) @ o["P"].T; mu = m + Kx @ o["a"]
         if not var: return mu, None
-        V = np.linalg.solve(o["B"], o["s"][:, None] * Kx.T); return mu, np.sqrt(np.maximum(v - (V ** 2).sum(0), 1e-6))
+        V = tri(o["B"], o["s"][:, None] * Kx.T); return mu, np.sqrt(np.maximum(v - (V ** 2).sum(0), 1e-6))
     def predict(self, X, C, r):
         """Calibrated probability and the epistemic part of the uncertainty (bits the robot could still learn about x)."""
         mu, sd = self.latent(X, C, r); p = sig(mu / np.sqrt(1 + np.pi * sd ** 2 / 8)); z, w = np.polynomial.hermite_e.hermegauss(15); w = w / w.sum(); q = np.clip(sig(mu[:, None] + sd[:, None] * z), 1e-9, 1 - 1e-9); h = lambda t: -(t * np.log2(t) + (1 - t) * np.log2(1 - t)); return p, h(np.clip(p, 1e-9, 1 - 1e-9)) - h(q) @ w   # noqa: E731
