@@ -11,6 +11,7 @@
 . /pub/$USER/curious-coverage/code/cluster/env.sh; cd $P/code_film; set -e; F=$P/film/v1; mkdir -p $F/f
 if [ $1 = shots ]; then python film/shots.py $P/runs/$2 $F 2>&1 | grep -v "^WARNING\|^INFO"
 elif [ $1 = ink ]; then rm -f $F/ink/ink_*.png; python film/textures.py $P/runs/$2/run.json $F/ink 50
+elif [ $1 = again ]; then mkdir -p $F/old; for s in ${@:2}; do mv $F/f/${s}_*.png $F/old/; done      # set shots aside so the next render redoes them
 elif [ $1 = render ]; then
   export PART=$SLURM_ARRAY_TASK_ID PARTS=$SLURM_ARRAY_TASK_COUNT; mkdir -p $F/lesson $F/last; cp -u $F/ink/ink_0049.png $F/lesson/;   # the map as it stood before the round of the lesson shown
   cp -u $(ls $F/ink/ink_*.png | tail -1) $F/last/

@@ -40,6 +40,6 @@ for t in frames:
     u = (t - lo) / max(1, hi - lo)
     if shot == "hero": th = math.radians(28 + 14 * u); r = .98; aim((.17 + r * math.cos(th), -.03 + r * math.sin(th), .56 - .03 * u), (.155, -.045, .095), 48, 9.)
     elif shot == "top": aim((.36, -.045, 1.05 - .06 * u), (.262, -.045, 0), 50, 16.)
-    elif shot == "low": th = math.radians(-20 + 16 * u); aim((.20 + .74 * math.cos(th), -.05 + .74 * math.sin(th), .24), (.17, -.045, .09), 40, 5.6)
-    elif shot == "quad": aim((.17 + .92 * math.cos(math.radians(24)), -.03 + .92 * math.sin(math.radians(24)), .62), (.165, -.045, .075), 52, 11.)
+    elif shot == "low": th = math.radians(-20 + 16 * u); aim((.20 + .74 * math.cos(th), -.05 + .74 * math.sin(th), .24), (.16, -.045, .125), 35, 6.3)
+    elif shot == "quad": aim((.17 + .92 * math.cos(math.radians(24)), -.03 + .92 * math.sin(math.radians(24)), .62), (.18, -.045, .055), 46, 11.)
     S.render.filepath = f; bpy.ops.render.render(write_still=True)

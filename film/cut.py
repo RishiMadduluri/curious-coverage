@@ -28,7 +28,7 @@ def shot(frames, xf=10):
         if pick and count in pick: Image.fromarray(a).save(f"{out[:-4]}_{count:04d}.jpg", quality=90)
         count += 1
 def held(fr, n): return fr + [fr[-1]] * max(0, n - len(fr))
-def plain(fr, big, small="", t0=6): return (words(Image.fromarray(f), big, small, (i - t0) / 14) for i, f in enumerate(fr))
+def plain(fr, big, small="", t0=6): return (words(Image.fromarray(f), big, small, (i - t0) / 14, y=84) for i, f in enumerate(fr))
 def quad(name, big, small):
     T = [held(clip(f"{name}{j}"), 236) for j in range(4)]; w, h = 768, 432; x0, y0 = (W - 2 * w - 12) // 2, 40
     for i in range(236):
@@ -50,7 +50,7 @@ def chart():
         d.text((x0 * k, 90 * k), "Unseen starts solved", font=f(54, True), fill=INK)
         for v in (0, .2, .4, .6, .8): d.line((x0 * k, Y(v) * k, x1 * k, Y(v) * k), fill=(214, 215, 217), width=k); d.text(((x0 - 20) * k, Y(v) * k), f"{100 * v:.0f}%", font=f(26), fill=SOFT, anchor="rm")
         for e in (0, 1000, 2000, 3000): d.text((X(e) * k, (y0 + 34) * k), f"{e:,}" + (" practice episodes" if e == 3000 else ""), font=f(26), fill=SOFT, anchor="mm" if e < 3000 else "lm") if e < 3000 else d.text((X(e) * k, (y0 + 34) * k), "3,000 episodes", font=f(26), fill=SOFT, anchor="mm")
-        for a, col, nm in ((ctl, ORANGE, "blind practice"), (A, BLUE, "sets up its own")):
+        for a, col, nm in ((ctl, ORANGE, "blind practice"), (A, BLUE, "self-placed")):
             e = np.array(a["episodes"], float); m, lo, hi = (np.array([v[q] for v in a["curve"]]) for q in ("mean", "lo", "hi")); g = np.linspace(0, 3000 * max(t, .002), 200); P = lambda v: [(X(q) * k, Y(z) * k) for q, z in zip(g, np.interp(g, e, v))]     # noqa: E731
             band = Image.new("RGBA", c.size, (0, 0, 0, 0)); ImageDraw.Draw(band).polygon(P(hi) + P(lo)[::-1], fill=(*col, 34)); c.paste(Image.alpha_composite(c.convert("RGBA"), band).convert("RGB")); d = ImageDraw.Draw(c); d.line(P(m), fill=col, width=6 * k, joint="curve"); z = np.interp(g[-1], e, m); d.text(((X(g[-1]) + 22) * k, Y(z) * k), f"{100 * z:.0f}%", font=f(50, True), fill=INK, anchor="lm")
             if t > .98: d.text(((X(3000) + 150) * k, Y(z) * k), nm, font=f(32), fill=SOFT, anchor="lm")
