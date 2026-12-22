@@ -5,7 +5,7 @@ import bpy, numpy as np
 from mathutils import Quaternion, Vector
 a = sys.argv[sys.argv.index("--") + 1:]; D = np.load(a[0]); ink = sorted(glob.glob(os.path.join(a[1], "ink_*.png"))) if a[1] != "-" else []; out, shot = os.path.abspath(a[2]), a[3]; lo, hi, step = map(int, a[4:7]); spp = int(a[7]) if len(a) > 7 else 64; pct = int(a[8]) if len(a) > 8 else 100
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.engine = "CYCLES"; C = S.cycles; C.samples = spp; C.use_denoising = True; C.adaptive_threshold = .03; C.max_bounces = 6; C.caustics_reflective = C.caustics_refractive = False
-pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "METAL"; pr.get_devices(); [setattr(x, "use", x.type == "METAL") for x in pr.devices]; C.device = "GPU"
+pr = bpy.context.preferences.addons["cycles"].preferences; kind = "METAL" if sys.platform == "darwin" else "OPTIX"; pr.compute_device_type = kind; pr.get_devices(); [setattr(x, "use", x.type == kind) for x in pr.devices]; C.device = "GPU"
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1920, 1080, pct; S.render.fps = 30; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = .2
 def mat(name, col, rough, coat=0., spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = .06; b.inputs["Specular IOR Level"].default_value = spec; return m
